@@ -1,5 +1,3 @@
-# $, & . and Friends
-
 ## ($) :: (a -> b) -> a -> b | infixr 0 |
 
 ```
@@ -29,28 +27,25 @@
 
 ($) :: (a -> b) -> a -> b | infixr 0 |
 
+-- same as function application <space> with difference
+-- I believe it would be this if space was a function
+
+( ) :: (a -> b) -> a -> b | infixl 9 |
+
+
 foldDyn     :: (Reflex t, MonadFix m, MonadHold t m)
            => (a -> b -> b)
            -> b
            -> Event t a
            -> m (Dynamic t b)
 
--- create "applyDyn" foldDyn specialised with same type input and output using $
--- (typeclass constraints omitted):
+-- create "sort of map Dyn" $
+-- typeclass constraints omitted:
 
-applyDyn    ::  a -> Event t (a -> a) -> m (Dynamic t a)
+sort of map Dyn with event :: a -> Event t (a -> a) -> m (Dynamic t a)
 
 -- achieved by ...
 
 foldDyn ($) :: a -> Event t (a -> a) -> m (Dynamic t a)
-
--- specialisation steps
-
--- all types the same
-
-foldDyn :: (a -> a -> a) -> a -> Event t a -> m (Dynamic t a)
-
-
-
 
 ```
