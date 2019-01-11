@@ -1,8 +1,8 @@
 ## Source: https://en.wikibooks.org/wiki/Haskell/GADT
 
-### Allows you to explicitly write down the data constructors thus enabling you to constrain (type level guarantee) the return types.
+#### Allows you to explicitly write down the data constructors thus enabling you to constrain (type level guarantee) the return types.
 
-### Embeds the smart constructor type logic of phantom types into the data constructors of a type
+#### Embeds the smart constructor type logic of phantom types into the data constructors of a type
 
 ## Running Example (from https://en.wikibooks.org/wiki/Haskell/GADT)
 
