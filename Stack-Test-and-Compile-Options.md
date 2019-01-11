@@ -1,0 +1,37 @@
+# Stack Test and Compile Options
+
+### Source (Test Options): https://blog.ssanj.net/posts/2018-02-01-how-to-run-specific-tests-through-stack-with-tasy-in-haskell.html
+
+## Test Option Examples (Tasty)
+Note: Windows ~ does not work with spaces in test name e.g. unit_write_the_read_results -> "read results"
+```
+#!bash
+>> # every test witch file watch loop
+>> stack test --fast --ta --file-watch
+
+>> # every failed test
+>> stack test --fast --ta --hide-successes
+
+>> # every test with read in test name
+>> stack test --fast --ta "-p ""read"" "
+
+>> # every failed test with read in test name
+>> stack test --fast --file-watch --ta "--hide-successes -p ""read"" "
+
+>> # every test in the test-Parser test suite of the Parser library containing the word "Partial in the test"
+>> stack test Parser:test-Parser --fast --file-watch --ta "-p ""partial"" "
+
+```
+
+## Final Build Options
+```
+#!bash
+>> # Maximum pedanticalness - ignore warnings i don't care about
+>> stack build --pedantic --ghc-options "-fno-warn-type-defaults"
+
+>> # Slower build with maximum optimisations and pedanticalness - ignore warnings i don't care about
+>> stack build --pedantic --ghc-options "-O2 -fno-warn-type-defaults"
+
+>> # for test suites (after main library built above)
+>> stack test --pedantic --ghc-options "-fno-warn-type-defaults -fno-warn-missing-signatures"
+```
