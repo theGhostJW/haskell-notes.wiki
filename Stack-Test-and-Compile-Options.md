@@ -1,5 +1,3 @@
-# Stack Test and Compile Options
-
 ### Source (Test Options): https://blog.ssanj.net/posts/2018-02-01-how-to-run-specific-tests-through-stack-with-tasy-in-haskell.html
 
 ## Test Option Examples (Tasty)
