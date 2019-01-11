@@ -3,7 +3,6 @@
 
 ## Invocation
 ```
-#!bash
 >> # loading all modules including test modules (command line / atom terminal only. Haven't worked out how to do in atom REPL plug in)
 >> stack repl --test
 ```
