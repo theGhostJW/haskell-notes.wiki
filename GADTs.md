@@ -4,7 +4,8 @@
 
 #### Embeds the smart constructor type logic of phantom types into the data constructors of a type
 
-## Running Example (from https://en.wikibooks.org/wiki/Haskell/GADT)
+## Running Example 
+#### (from https://en.wikibooks.org/wiki/Haskell/GADT)
 
 #### AST Using Normal Data Type
 ```
