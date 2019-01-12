@@ -1,6 +1,6 @@
 ### Source (Test Options): https://blog.ssanj.net/posts/2018-02-01-how-to-run-specific-tests-through-stack-with-tasy-in-haskell.html
 
-## get GHC Version in Use
+## Get GHC Version in Use
 ```
 >> stack ghc -- --version
 >> The Glorious Glasgow Haskell Compilation System, version 8.6.2
