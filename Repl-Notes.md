@@ -3,10 +3,10 @@
 #### Source: https://coderwall.com/p/13h9bw/colored-ghci-prompt-with-and-modules-on-separate-lines
 Project .ghci
 ```
--- bash -list loaded modules set prompt to lambda and colour prompt
+-- bash - list loaded modules set prompt to lambda and colour prompt
 :set prompt "\ESC[1;34m%s\n\ESC[0;34mλ> \ESC[m"
 
--- powershell just list and change prompt -- ANSI escapes dont't seem to work
+-- powershell - just list and change prompt -- ANSI escapes dont't seem to work
 :set prompt "\ESC[1;34m%s\nλ>"
 ```
 
