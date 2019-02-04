@@ -1,15 +1,13 @@
 ### Source (Test Options): https://blog.ssanj.net/posts/2018-02-01-how-to-run-specific-tests-through-stack-with-tasy-in-haskell.html
 
 ## Get GHC Version in Use
-```
+```bash
 >> stack ghc -- --version
 >> The Glorious Glasgow Haskell Compilation System, version 8.6.2
 ```
-
 ## Test Option Examples (Tasty)
 Note: Windows ~ does not work with spaces in test name e.g. unit_write_the_read_results -> "read results"
-```
-#!bash
+```bash
 >> # every test witch file watch loop
 >> stack test --fast --ta --file-watch
 
@@ -28,8 +26,7 @@ Note: Windows ~ does not work with spaces in test name e.g. unit_write_the_read_
 ```
 
 ## Final Build Options
-```
-#!bash
+```bash
 >> # Maximum pedanticalness - ignore warnings i don't care about
 >> stack build --pedantic --ghc-options "-fno-warn-type-defaults"
 
@@ -38,4 +35,9 @@ Note: Windows ~ does not work with spaces in test name e.g. unit_write_the_read_
 
 >> # for test suites (after main library built above)
 >> stack test --pedantic --ghc-options "-fno-warn-type-defaults -fno-warn-missing-signatures"
+```
+
+## Powershell Pipe to File
+```bash
+>> stack test --fast *> c:\temp\Outputfile.txt
 ```
