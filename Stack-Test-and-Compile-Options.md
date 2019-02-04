@@ -1,4 +1,4 @@
-### Source (Test Options): https://blog.ssanj.net/posts/2018-02-01-how-to-run-specific-tests-through-stack-with-tasy-in-haskell.html
+### Source (Test Options): [how to run specific tests through stack with tasty](https://blog.ssanj.net/posts/2018-02-01-how-to-run-specific-tests-through-stack-with-tasy-in-haskell.html)
 
 ## Get GHC Version in Use
 ```bash
