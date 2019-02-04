@@ -3,7 +3,7 @@ Welcome to the haskell-notes wiki!
 This contains various topics (mostly attributed cut and paste) that I've found interesting / perplexing 
 
 # Topics
-
+* [[Property Based Testing]]
 * [[GADTs]]
 * [$, & . etc.](FunctionInfixFunctions)
 * [Explicit forall](ExplicitForall)
