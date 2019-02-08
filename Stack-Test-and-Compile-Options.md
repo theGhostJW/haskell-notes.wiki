@@ -29,7 +29,7 @@ Note: Windows ~ does not work with spaces in test name e.g. unit_write_the_read_
 ```bash
 >> stack test --fast --ta "-p \"fail log\""
 ```
-**Powershell** (source)[https://stackoverflow.com/a/54585452/5589037]
+**Powershell**  ([source](https://stackoverflow.com/a/54585452/5589037))
 ```powershell
 >> stack test --fast --ta '-p \"fail log\"'
 ```
