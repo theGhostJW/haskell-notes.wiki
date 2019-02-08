@@ -24,6 +24,15 @@ Note: Windows ~ does not work with spaces in test name e.g. unit_write_the_read_
 >> stack test Parser:test-Parser --fast --file-watch --ta "-p ""partial"" "
 
 ```
+### Spaces are Tricky
+**Bash**
+```bash
+>> stack test --fast --ta "-p \"fail log\""
+```
+**Powershell** (source)[https://stackoverflow.com/a/54585452/5589037]
+```powershell
+>> stack test --fast --ta '-p \"fail log\"'
+```
 
 ## Final Build Options
 ```bash
