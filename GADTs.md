@@ -8,6 +8,7 @@
 #### (from https://en.wikibooks.org/wiki/Haskell/GADT)
 
 #### AST Using Normal Data Type
+
 ```
 #!haskell
 
