@@ -8,7 +8,7 @@
 * hlint
 
 * git bash loses history so have to use Powershell
-* running specific tests is tricky in Poweshell (due to escaping)[[Editing Stack Test and Compile Options]]
+* running specific tests is tricky in Powershell (due to escaping)[[Stack Test and Compile Options]]
 
 * defer type errors
 * use hpack
