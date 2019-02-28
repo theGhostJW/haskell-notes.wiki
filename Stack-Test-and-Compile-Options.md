@@ -6,7 +6,7 @@
 >> The Glorious Glasgow Haskell Compilation System, version 8.6.2
 ```
 ## Test Option Examples (Tasty)
-Note: Windows ~ does not work with spaces in test name e.g. unit_write_the_read_results -> "read results"
+Note: Tasty replaces "_" with " " BEFORE filtering tests e.g. unit_write_the_read_results -> "unit write the read results"
 ```bash
 >> # every test witch file watch loop
 >> stack test --fast --ta --file-watch
@@ -23,8 +23,11 @@ Note: Windows ~ does not work with spaces in test name e.g. unit_write_the_read_
 >> # every test in the test-Parser test suite of the Parser library containing the word "Partial in the test"
 >> stack test Parser:test-Parser --fast --file-watch --ta "-p ""partial"" "
 
+
+>> # every test in integration suite
+>> stack test pyrethrum:pyrethrum-test-Integration --fast
 ```
-### Spaces are Tricky
+### Spaces (i.e. underscores) are Tricky
 **Bash**
 ```bash
 >> stack test --fast --ta "-p \"fail log\""
