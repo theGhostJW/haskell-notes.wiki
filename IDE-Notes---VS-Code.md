@@ -25,7 +25,9 @@
 * WakaTime.vscode-wakatime
 
 ### HIE Notes
+* you must build HIE with the same version as your project
 * hie doesn't build on windows with latest GHC
+* need to watch issues and be prepared to rollback when upgrading GHC [https://github.com/haskell/haskell-ide-engine/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+windows]
 * tends to die with file level refactoring
    * run stack build --file - Watch from integrated powershell terminal
 
