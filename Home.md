@@ -9,6 +9,7 @@ This contains various topics (mostly attributed cut and paste) that I've found i
 * [Explicit forall](ExplicitForall)
 * [[Stack Test and Compile Options]]
 * [[Repl Notes]]
+* [[IDE Notes - VS Code]]
 
 ## To Do
  * Finish Explicit forall
