@@ -15,9 +15,9 @@ import qualified Data.Text as T
 
 ## Composition
 
-![alt text][images/FishEatingFish.jpg]
+[[images/FishEatingFishSmall.jpg]]
 
-https://www.publicdomainpictures.net/en/view-image.php?image=2696&picture=fish-eating-fish-eating
+[source](https://www.publicdomainpictures.net/en/view-image.php?image=2696&picture=fish-eating-fish-eating)
 
 ## Partial Application
 -- Precedence Levels 0 - 9 where 9 is the stickyest
