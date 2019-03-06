@@ -1,5 +1,5 @@
 
-### Imports Used For Examples 
+### Imports Used for Examples 
 
 ```haskell 
 import           Foundation
@@ -8,10 +8,89 @@ import Basement.String as S
 import qualified Data.Text as T
 ```
 
+# Functions Can Be Thought of as Maps
+
+### *Given a single value the application of a function maps this input to a transformed output. A given input will always result in the same output. As values are immutable the returned value is a different value not a changed version of the same value*
+
+#### Example
+The `succ` function returns the successor of a given value for ordinal types such as Integers
+
+```bash
+╬╗> let a = 5
+╬╗> let b = succ a
+╬╗> b
+6
+╬╗> a
+5
+```
+
+
+https://www.schoolofhaskell.com/user/EFulmer/currying-and-partial-application
+
+# Infix vs Prefix  (Precedence and Associativity) of Infix Functions
+
+# Fixety (Precedence and Associativity) of Infix Functions
+## Precedence
+### *Describes the precedence rules for different functions when used together and can be assigned a level **0** - **9** where **9** is the highest precedence*
+
+#### Example
+
+**(+)** fixity is declared as follows -> infixl **6** +
+
+**(*)** fixity is declared as follows -> infixl **7** *
+
+```haskell
+myVal = 3 + 7 * 2
+-- is the same as
+myVal = 3 + (7 * 2)
+-- because the higher precedence operator * is applied first
+```
+```bash
+╬╗> 3 + 7 * 2
+17
+```
+[source](https://riptutorial.com/haskell/example/16494/binding-precedence)
+
+#### Note:
+ * Function Application (see below) is assigned a higher than all else precedence of **10** 
+ * The default precedence level (where there no explicit fixity declaration) is **9**
+
+## Associativity
+### *Describes the left vs right precedence rules where the same infix function appears a umber of time consecutively*
+
+### Possible Values
+ * **infixl** - left side take precedence (bracket left)
+ * **infixr** - right side take precedence (bracket right)
+ * **infix**  - no rules - syntax error if expression does not include brackets
+
+#### Example
+
+infixl vs infixr vs infix describe on which sides the parens will be grouped. For example, consider the following fixity declarations (in base)
+
+infixl 6 -
+infixr 5 :
+infix  4 ==
+
+The infixl tells us that - has left associativity, which means that 1 - 2 - 3 - 4 gets parsed as
+
+((1 - 2) - 3) - 4
+
+The infixr tells us that : has right associativity, which means that 1 : 2 : 3 : [] gets parsed as
+
+1 : (2 : (3 : []))
+
+The infix tells us that == cannot be used without us including parenthesis, which means that True == False == True is a syntax error. On the other hand, True == (False == True) or (True == False) == True are fine.
+
+[source](https://riptutorial.com/haskell/example/16493/associativity)
+
+#### Note:
+ * The default associativity value (where there no explicit fixity declaration) is **infixl**
+
 # Most Basic Function Operations Functions
 
 ## Application
-*input a value to get another value*
+### *Supply an input value to a function to get another value*
+### 
 
 ## Composition
 
@@ -20,7 +99,6 @@ import qualified Data.Text as T
 [source](https://www.publicdomainpictures.net/en/view-image.php?image=2696&picture=fish-eating-fish-eating)
 
 ## Partial Application
--- Precedence Levels 0 - 9 where 9 is the stickyest
 
 -- White Space ( ) :: forall r a (b :: TYPE r). (a -> b) -> a -> b infixl 10
 -- http://zvon.org/other/haskell/Outputsyntax/fixityQdeclaration_reference.html 
