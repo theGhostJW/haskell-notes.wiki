@@ -5,7 +5,7 @@ This contains various topics (mostly attributed cut and paste) that I've found i
 # Topics
 * [[Property Based Testing]]
 * [[GADTs]]
-* [$, & . etc.](Various-Infix-Functions)
+* [$, & . etc.](Function-Composition-and-Application-and-Fixedy)
 * [Explicit forall](ExplicitForall)
 * [[Stack Test and Compile Options]]
 * [[Repl Notes]]
