@@ -15,7 +15,7 @@ import qualified Data.Text as T
 
 ## Composition
 
-![alt text][FishEatingFish.jpg]
+![alt text][images/FishEatingFish.jpg]
 
 https://www.publicdomainpictures.net/en/view-image.php?image=2696&picture=fish-eating-fish-eating
 
