@@ -58,7 +58,7 @@ So the function type signature and pattern of application is really like this:
   ->                             *--- fullName2 ----* <-- surn
   ->                                                 full name
 fullName :: String -> (String -> (String -> String))
-fullName fstn = .....
+fullName fstn othn surn = .....
 ```
 
 ```haskell
