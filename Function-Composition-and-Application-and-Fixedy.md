@@ -8,7 +8,7 @@ import Basement.String as S
 import qualified Data.Text as T
 ```
 
-# Functions Can Be Thought of as Maps
+## Functions Can Be Thought of as Maps
 
 ### *Given a single value the application of a function maps this input to a transformed output. A given input will always result in the same output. As values are immutable the returned value is a different value not a changed version of the same value*
 
@@ -24,7 +24,7 @@ The `succ` function returns the successor of a given value for ordinal types suc
 5
 ```
 
-# There is No Such Thing as a "Mult Parameter" Function (Even Though it Looks That Way)
+## There is No Such Thing as a "Mult Parameter" Function (Even Though it Looks That Way)
 
 ### *Functions only take a single input and return a single output. An approximation of multi-parameter functions can be achieved using a function that returns another function*
 
@@ -65,9 +65,7 @@ fullName fstn = .....
 This is called currying
 ([reference](https://www.schoolofhaskell.com/user/EFulmer/currying-and-partial-application))
 
-#### This representation of "mulit parameter functions" leads to a more powerful version of what are called "default parameters" in other languages **Partial Application**
-
-### New functions can be created by only providing some of the required parameters
+#### This representation of "mulit parameter functions" leads to a more powerful version of what are called "default parameters" in other languages via **"partial application"**. New functions can be created by applying the function with only some of the required arguments
 
 ```haskell
 fullRobert :: String -> String -> String
@@ -81,17 +79,48 @@ fullRobert = fullName "Robert"
 ```haskell
 fullRobertL :: String -> String
 fullRobertL = fullName "Robert" "Louis Balfour"
+--            fullRobert "Louis Balfour" would also work
 ```
 ```bash
 ╬╗> fullRobertL "Stevenson"
 "Robert Louis Balfour Stevenson"
 ```
 
-# Infix vs Prefix Functions
+## Prefix Vs Infix Functions
 
+### Functions made of alphanumeric characters are prefix functions made of symbols are infix
 
-# Fixety (Precedence and Associativity) of Infix Functions
-## Precedence
+#### Example
+
+Let's reinvent addition 
+
+```haskell
+-- prefix
+addEm :: Int -> Int -> Int
+addEm i1 i2 = i1 + i2
+
+--- infix
+(++++) :: Int -> Int -> Int
+i1 ++++ i2 = i1 + i2 
+```
+```bash
+╬╗> addEm 2 3
+5
+╬╗> 2 ++++ 3
+5
+```
+#### Note:
+ * A prefix function can be called in infix position by surrounding in backticks: `` ` ``...`` ` ``
+ * A infix function can be called in prefix position by surrounding in parentheses: *(...)*
+```bash
+╬╗> 2 `addEm` 3
+5
+╬╗> (++++) 2 3
+5
+```
+
+## Fixety (Precedence and Associativity) of Infix Functions
+### **Precedence**
 ### *Describes the precedence rules for different functions when used together and can be assigned a level **0** - **9** where **9** is the highest precedence*
 
 #### Example
@@ -110,13 +139,13 @@ myVal = 3 + (7 * 2)
 ╬╗> 3 + 7 * 2
 17
 ```
-[source](https://riptutorial.com/haskell/example/16494/binding-precedence)
+[source - riptutorial.com](https://riptutorial.com/haskell/example/16494/binding-precedence)
 
 #### Note:
  * Function Application (see below) is assigned a higher than all else precedence of **10** 
  * The default precedence level (where there no explicit fixity declaration) is **9**
 
-## Associativity
+### *Associativity*
 ### *Describes the left vs right precedence rules where the same infix function appears a umber of time consecutively*
 
 ### Possible Values
@@ -125,8 +154,6 @@ myVal = 3 + (7 * 2)
  * **infix**  - no rules - syntax error if expression does not include brackets
 
 #### Example
-
-infixl vs infixr vs infix describe on which sides the parens will be grouped. For example, consider the following fixity declarations (in base)
 
 infixl 6 -
 infixr 5 :
@@ -142,7 +169,7 @@ The infixr tells us that : has right associativity, which means that 1 : 2 : 3 :
 
 The infix tells us that == cannot be used without us including parenthesis, which means that True == False == True is a syntax error. On the other hand, True == (False == True) or (True == False) == True are fine.
 
-[source](https://riptutorial.com/haskell/example/16493/associativity)
+[source - riptutorial.com](https://riptutorial.com/haskell/example/16493/associativity)
 
 #### Note:
  * The default associativity value (where there no explicit fixity declaration) is **infixl**
