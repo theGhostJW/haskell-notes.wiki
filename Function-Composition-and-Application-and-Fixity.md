@@ -15,7 +15,7 @@ import qualified Data.Text as T
 #### Example
 The `succ` function returns the successor of a given value for ordinal types such as Integers
 
-```bash
+```haskell
 ╬╗> let a = 5
 ╬╗> let b = succ a
 ╬╗> b
@@ -39,7 +39,7 @@ fullName fstn othn surn = fstn <> " " <> othn <> " " <> surn
 
 and it can be called accordingly:
 
-```bash
+```haskell
 ╬╗> fullName "Robert" "Louis" "Stevenson"
 "Robert Louis Stevenson"
 ```
@@ -55,7 +55,7 @@ fullName :: String -> (String -> (String -> String))
 fullName fstn = .....
 ```
 
-```bash
+```haskell
 ╬╗> fullName "Robert" "Louis" "Stevenson"
 >> fullName "Robert" 
 >> ->        fullName1 "Louis" 
@@ -71,7 +71,7 @@ This is called currying
 fullRobert :: String -> String -> String
 fullRobert = fullName "Robert"
 ```
-```bash
+```haskell
 ╬╗> fullRobert "Roy" "MacGregor"
 "Robert Roy MacGregor"
 ```
@@ -81,7 +81,7 @@ fullRobertL :: String -> String
 fullRobertL = fullName "Robert" "Louis Balfour"
 --            fullRobert "Louis Balfour" would also work
 ```
-```bash
+```haskell
 ╬╗> fullRobertL "Stevenson"
 "Robert Louis Balfour Stevenson"
 ```
@@ -103,7 +103,7 @@ addEm i1 i2 = i1 + i2
 (++++) :: Int -> Int -> Int
 i1 ++++ i2 = i1 + i2 
 ```
-```bash
+```haskell
 ╬╗> addEm 2 3
 5
 ╬╗> 2 ++++ 3
@@ -112,7 +112,7 @@ i1 ++++ i2 = i1 + i2
 #### Note:
  * A prefix function can be called in infix position by surrounding in back ticks: `` ` ``...`` ` ``
  * A infix function can be called in prefix position by surrounding in parentheses: *(...)*
-```bash
+```haskell
 ╬╗> 2 `addEm` 3
 5
 ╬╗> (++++) 2 3
@@ -135,7 +135,7 @@ myVal = 3 + 7 * 2
 myVal = 3 + (7 * 2)
 -- because the higher precedence operator * is applied first
 ```
-```bash
+```haskell
 ╬╗> 3 + 7 * 2
 17
 ```
@@ -168,7 +168,7 @@ s :: Integer
 s = 1 - 2 - 3 - 4
 -- parsed as: (((1 - 2) - 3) - 4)
 ```
-```bash
+```haskell
 ╬╗> s
 -8
 ```
@@ -178,7 +178,7 @@ p :: Integer
 p = 2 ^ (3 :: Word64) ^ (4 :: Word64)
 -- parsed as: 2 ^ (3 ^ 4)
 ```
-```bash
+```haskell
 ╬╗> p
 2417851639229258349412352
 ```
@@ -194,7 +194,7 @@ b = True == True == False == False
 b1 :: Bool
 b1 = (True == True) == (False == False)
  ```
-```bash
+```haskell
 ╬╗> b1
 False
 ```
@@ -215,7 +215,7 @@ Function application is represented by white space
 ( ) :: forall r a (b :: TYPE r). (a -> b) -> a -> b infixl 10
 ```
 #### Examples
-```bash
+```haskell
 ╬╗> P.length [1, 2, 3, 4, 5]
 5
 ╬╗> P.sum [1, 2, 3, 4, 5]
