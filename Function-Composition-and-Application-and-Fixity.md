@@ -24,7 +24,7 @@ The `succ` function returns the successor of a given value for ordinal types suc
 5
 ```
 
-## There is No Such Thing as a "Mult Parameter" Function (Even Though it Looks That Way)
+## There is No Such Thing as a "Multi-parameter" Function (Even Though it Looks That Way)
 
 ### *Functions only take a single input and return a single output. An approximation of multi-parameter functions can be achieved using a function that returns another function*
 
@@ -65,7 +65,7 @@ fullName fstn = .....
 This is called currying
 ([reference](https://www.schoolofhaskell.com/user/EFulmer/currying-and-partial-application))
 
-#### This representation of "mulit parameter functions" leads to a more powerful version of what are called "default parameters" in other languages via **"partial application"**. New functions can be created by applying the function with only some of the required arguments
+#### This representation of "muliti-parameter functions" leads to a more powerful version of what are called "default parameters" in other languages via **"partial application"**. New functions can be created by applying the function with only some of the required arguments
 
 ```haskell
 fullRobert :: String -> String -> String
@@ -110,7 +110,7 @@ i1 ++++ i2 = i1 + i2
 5
 ```
 #### Note:
- * A prefix function can be called in infix position by surrounding in backticks: `` ` ``...`` ` ``
+ * A prefix function can be called in infix position by surrounding in back ticks: `` ` ``...`` ` ``
  * A infix function can be called in prefix position by surrounding in parentheses: *(...)*
 ```bash
 ╬╗> 2 `addEm` 3
@@ -205,7 +205,7 @@ False
 #### Note:
  * The default associativity value (where there no explicit fixity declaration) is **infixl**
 
-## **Most Basic Function Operatiors**
+## **Most Basic Function Operators**
 
 ## Application
 ### *Supply an input value to a function to get another value*
@@ -398,7 +398,7 @@ shoutItOutLoudAtSchool = shoutItOutLoud . (schoolRole "Kylie" "Minogue") -- <- N
 shoutItOutAtSchoolc = shoutItOutLoud . schoolRole "Kylie" $ "Minogue"
 -- schoolRole is partially applied to "Kylie"
 -- shoutItOutLoud is composed with school role
--- the comosed function is applied to "Minogue"
+-- the composed function is applied to "Minogue"
 ```
 ```haskell
 ╬╗> shoutItOutLoudAtSchool
