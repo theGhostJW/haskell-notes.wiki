@@ -414,7 +414,7 @@ shoutItOutLoudAtSchool = shoutItOutLoud . schoolRole "Kylie" "Minogue"
 due to application having  higher precedence than composition 
 this is like....
 shoutItOutLoudAtSchool = shoutItOutLoud . (schoolRole "Kylie" "Minogue") 
-schoolRole  is fully applied and becomes a String before composition 
+schoolRole is fully applied and becomes a String before composition 
 with shoutItOutLoud 
 -> Nuts can't compose a function with a String
 ```
