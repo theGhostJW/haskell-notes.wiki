@@ -46,11 +46,17 @@ and it can be called accordingly:
 
 **But all is not as it seems. The above is actually 3 function applications not 1**
 
-`fullName` actually only takes one parameter a *first name* and returns a *function* (lets call it `fullName1`) which takes an *other name* and returns a *function* `fullName2` which takes `surname` and returns the value (the full name)
+ * `fullName` actually only takes one parameter a *first name* and returns a *function* (lets call it `fullName1`) 
+ * `fullName1`takes an *other name* and returns a *function* `fullName2` 
+ * `fullName2` takes `surname` and returns the value (the full name)
 
 So the function type signature and pattern of application is really like this: 
 
 ```haskell
+            *------------- fullName ----------------* <-- fstn 
+  ->                  *------ fullName1 ------------* <-- othn
+  ->                             *--- fullName2 ----* <-- surn
+  ->                                                 full name
 fullName :: String -> (String -> (String -> String))
 fullName fstn = .....
 ```
