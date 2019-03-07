@@ -375,20 +375,25 @@ guitars schlRoleName =
 ----
 ### Use Them
 *Shout it out at school*
+*Fail 1*
 ```haskell
 shoutItOutAtSchool = shoutItOutLoud schoolRole "Kylie" "Minogue"
--- * Error - The function `shoutItOutLoud' is applied to three arguments, but its type `String -> String' has only one
+* Error - The function `shoutItOutLoud' is applied to three arguments, 
+but its type `String -> String' has only one
 ```
+*Fail 2*
 ```haskell
 shoutItOutAtSchool = shoutItOutLoud schoolRole $ "Kylie" "Minogue"
--- * Couldn't match expected type `t0 -> t' with actual type `String'
+* Couldn't match expected type `t0 -> t' with actual type `String'
 
 -- same as 
--- shoutItOutAtSchool = shoutItOutLoud schoolRole ("Kylie" "Minogue") <--Nuts
+shoutItOutAtSchool = shoutItOutLoud schoolRole ("Kylie" "Minogue") 
+This is nuts !! ("Kylie" "Minogue") you can't apply a String to a String
+you can only apply a function
 ```
+*Success*
 ```haskell
 shoutItOutAtSchool = shoutItOutLoud $ schoolRole "Kylie" "Minogue"
--- "Minogue, Kylie !!!!!!!! <-- i'm shouting"
 ```
 ```haskell
 ╬╗> shoutItOutAtSchool
@@ -406,7 +411,12 @@ shoutItOutLoudAtSchool = shoutItOutLoud . schoolRole "Kylie" "Minogue"
     `schoolRole "Kylie" "Minogue"'
   In the expression: shoutItOutLoud . schoolRole "Kylie" "Minogue"
 
-shoutItOutLoudAtSchool = shoutItOutLoud . (schoolRole "Kylie" "Minogue") -- <- Nuts can't compose a function with a String
+due to application having  higher precedence than composition 
+this is like....
+shoutItOutLoudAtSchool = shoutItOutLoud . (schoolRole "Kylie" "Minogue") 
+schoolRole  is fully applied and becomes a String before composition 
+with shoutItOutLoud 
+-> Nuts can't compose a function with a String
 ```
 *Shout it out loud at school with composition*
 ```haskell
@@ -432,6 +442,7 @@ goBeserk = upper $ shoutItOutLoud $ guitars $ oilsRole "Minogue"
 *..with a Mix*
 ```haskell
 goBeserk = upper $ shoutItOutLoud . guitars $ oilsRole "Minogue"
+same as
 -- _     = upper $ ((shoutItOutLoud . guitars) (oilsRole "Minogue"))
 -- _     = upper $ (shoutItOutLoud . guitars (oilsRole "Minogue"))
 ```
@@ -442,6 +453,7 @@ goBeserk = upper $ shoutItOutLoud . guitars $ oilsRole "Minogue"
 *..with another Mix*
 ```haskell
 goBeserk = upper . shoutItOutLoud . guitars $ oilsRole "Minogue"
+same as
 --       = upper . shoutItOutLoud . guitars (oilsRole "Minogue")
 ```
 ```haskell
@@ -452,7 +464,8 @@ goBeserk = upper . shoutItOutLoud . guitars $ oilsRole "Minogue"
 ```haskell
 goBeserkerr = upper . shoutItOutLoud . guitars . oilsRole "Minogue"
 * Couldn't match expected type `a -> String' with actual type `String'
--- same as issue as above application of oilsRole to "Minogue" happens first and can't compose a function with a string
+same as issue as above - application of oilsRole to "Minogue" happens first 
+and can't compose a function with a String
 ```
 *Back on track*
 ```haskell
