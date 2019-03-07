@@ -381,6 +381,15 @@ shoutItOutAtSchool = shoutItOutLoud schoolRole "Kylie" "Minogue"
 * Error - The function `shoutItOutLoud' is applied to three arguments, 
 but its type `String -> String' has only one
 ```
+<details><summary>remind me</summary>
+<p>
+```haskell
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * "Kylie !!!!!!!! <-- i'm shouting"
+```
+</p>
+</details>
 *Fail 2*
 ```haskell
 shoutItOutAtSchool = shoutItOutLoud schoolRole $ "Kylie" "Minogue"
