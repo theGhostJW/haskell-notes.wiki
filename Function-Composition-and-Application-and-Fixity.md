@@ -291,6 +291,7 @@ Just think of fish.
 ## Putting it Together
 
 ### Some String Functions
+#### Capitalise
 ```haskell
 allCaps :: String -> String
 allCaps = upper
@@ -299,7 +300,7 @@ allCaps = upper
 ╬╗> allCaps "Kylie"
 "KYLIE"
 ```
-
+#### Exclaim !!!!
 ```haskell
 shoutIt :: Bool -> String -> String
 shoutIt loud wrds = wrds <> bool " !" " !!!!!!!!" loud <> " <-- i'm shouting"
@@ -312,12 +313,14 @@ shoutIt loud wrds = wrds <> bool " !" " !!!!!!!!" loud <> " <-- i'm shouting"
 ╬╗> shoutIt False "Kylie"
 "Kylie ! <-- i'm shouting"
 ```
+*Exclaim Loudly*
 ```haskell
 {-# ANN shoutItOutLoud ("HLint: ignore Eta reduce" :: P.String) #-}
 shoutItOutLoud :: String -> String 
 shoutItOutLoud str = shoutIt True str
-
--- the same as this with partial application
+```
+```haskell
+-- the same as this with partial application no need for HLint pragma in this case
 shoutItOutLoud :: String -> String 
 shoutItOutLoud = shoutIt True
 ```
@@ -325,6 +328,7 @@ shoutItOutLoud = shoutIt True
 ╬╗> shoutItOutLoud "Kylie"
 "Kylie !!!!!!!! <-- i'm shouting"
 ```
+#### Take the Role
 ```haskell
 schoolRole :: String -> String -> String
 schoolRole givenName surname = surname <> ", " <> givenName
@@ -333,6 +337,7 @@ schoolRole givenName surname = surname <> ", " <> givenName
 ╬╗> schoolRole "Kylie" "Minogue"
 "Minogue, Kylie"
 ```
+#### More Oils
 ```haskell
 -- partial application
 oilsRole :: String -> String
@@ -342,6 +347,7 @@ oilsRole = schoolRole "Peter"
 ╬╗>  oilsRole "Minogue"
 "Minogue, Peter"
 ```
+#### More Guitars
 ```haskell
 guitars :: String -> String
 guitars schlRoleName = 
