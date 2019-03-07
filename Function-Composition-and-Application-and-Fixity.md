@@ -48,7 +48,7 @@ and it can be called accordingly:
 
  * `fullName` actually only takes one parameter a *first name* and returns a *function* (lets call it `fullName1`) 
  * `fullName1`takes an *other name* and returns a *function* `fullName2` 
- * `fullName2` takes `surname` and returns the value (the full name)
+ * `fullName2` takes `surname` and returns the result (the full name)
 
 So the function type signature and pattern of application is really like this: 
 
