@@ -182,7 +182,7 @@ p = 2 ^ (3 :: Word64) ^ (4 :: Word64)
 ╬╗> p
 2417851639229258349412352
 ```
-*Non Associative infix*
+*Non Associative ~ infix*
 ```haskell
 b :: Bool
 b = True == True == False == False
