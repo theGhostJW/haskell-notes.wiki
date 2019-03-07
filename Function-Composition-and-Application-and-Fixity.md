@@ -162,7 +162,7 @@ infixr 8 ^
 infix  4 ==
 ```
 
-*Left Associative*
+*Left Associative ~ infixl*
 ```haskell
 s :: Integer
 s = 1 - 2 - 3 - 4
@@ -172,7 +172,7 @@ s = 1 - 2 - 3 - 4
 ╬╗> s
 -8
 ```
-*Right Associative*
+*Right Associative ~ infixr*
 ```haskell
 p :: Integer
 p = 2 ^ (3 :: Word64) ^ (4 :: Word64)
@@ -182,7 +182,7 @@ p = 2 ^ (3 :: Word64) ^ (4 :: Word64)
 ╬╗> p
 2417851639229258349412352
 ```
-*Non Associative*
+*Non Associative infix*
 ```haskell
 b :: Bool
 b = True == True == False == False
