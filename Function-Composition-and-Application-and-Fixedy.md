@@ -88,7 +88,7 @@ fullRobertL = fullName "Robert" "Louis Balfour"
 
 ## Prefix Vs Infix Functions
 
-### Functions made of alphanumeric characters are prefix functions made of symbols are infix
+### Functions made of alphanumeric characters are prefix and functions made of symbols are infix
 
 #### Example
 
@@ -119,9 +119,9 @@ i1 ++++ i2 = i1 + i2
 5
 ```
 
-## Fixety (Precedence and Associativity) of Infix Functions
+## Fixity (Precedence and Associativity) of Infix Functions
 ### **Precedence**
-### *Describes the precedence rules for different functions when used together and can be assigned a level **0** - **9** where **9** is the highest precedence*
+### Describes the precedence rules for different functions when used together and can be assigned a level **0** - **9** where **9** is the highest precedence
 
 #### Example
 
@@ -146,7 +146,7 @@ myVal = 3 + (7 * 2)
  * The default precedence level (where there no explicit fixity declaration) is **9**
 
 ### *Associativity*
-### *Describes the left vs right precedence rules where the same infix function appears a umber of time consecutively*
+### Describes the left vs right precedence rules where the same infix function appears a umber of time consecutively
 
 ### Possible Values
  * **infixl** - left side take precedence (bracket left)
@@ -155,59 +155,140 @@ myVal = 3 + (7 * 2)
 
 #### Example
 
+```haskell
+-- some common operator fixities
 infixl 6 -
-infixr 5 :
+infixr 8 ^
 infix  4 ==
+```
 
-The infixl tells us that - has left associativity, which means that 1 - 2 - 3 - 4 gets parsed as
+*Left Associative*
+```haskell
+s :: Integer
+s = 1 - 2 - 3 - 4
+-- parsed as: (((1 - 2) - 3) - 4)
+```
+```bash
+╬╗> s
+-8
+```
+*Right Associative*
+```haskell
+p :: Integer
+p = 2 ^ (3 :: Word64) ^ (4 :: Word64)
+-- parsed as: 2 ^ (3 ^ 4)
+```
+```bash
+╬╗> p
+2417851639229258349412352
+```
+*Non Associative*
+```haskell
+b :: Bool
+b = True == True == False == False
+-- COMPILER ERROR
+-- Precedence parsing error
+--    cannot mix `==' [infix 4] and `==' [infix 4] in the same infix expression(undefined)
+```
+```haskell
+b1 :: Bool
+b1 = (True == True) == (False == False)
+ ```
+```bash
+╬╗> b1
+False
+```
 
-((1 - 2) - 3) - 4
-
-The infixr tells us that : has right associativity, which means that 1 : 2 : 3 : [] gets parsed as
-
-1 : (2 : (3 : []))
-
-The infix tells us that == cannot be used without us including parenthesis, which means that True == False == True is a syntax error. On the other hand, True == (False == True) or (True == False) == True are fine.
 
 [source - riptutorial.com](https://riptutorial.com/haskell/example/16493/associativity)
 
 #### Note:
  * The default associativity value (where there no explicit fixity declaration) is **infixl**
 
-# Most Basic Function Operations Functions
+## **Most Basic Function Operatiors**
 
 ## Application
 ### *Supply an input value to a function to get another value*
-### 
+
+Function application is represented by white space
+```haskell
+( ) :: forall r a (b :: TYPE r). (a -> b) -> a -> b infixl 10
+```
+#### Examples
+```bash
+╬╗> P.length [1, 2, 3, 4, 5]
+5
+╬╗> P.sum [1, 2, 3, 4, 5]
+15
+╬╗> pred 1
+0
+```
+#### Note: 
+* normal application is assumed to have a precedence level of 10
+[source](http://zvon.org/other/haskell/Outputsyntax/fixityQdeclaration_reference.html)
+
+## Application Operator ($)
+```haskell  
+($) :: forall r a (b :: TYPE r). (a -> b) -> a -> b infixr 0
+```
+This is the same as application with white space ( ) but it has the "low, right-associative binding precedence" as opposed to the highest and is the highest for space. Most commonly used to allow parentheses to be omitted as its application is equivalent to surrounding the rest of the expression in parentheses.
+
+[source - stackage (prelude Haddock docs)](https://www.stackage.org/haddock/lts-13.10/base-4.12.0.0/Prelude.html#v:-36-)
+
+#### Example
+
+```haskell
+╬╗> succ P.length [1,2,3,4,5,6,7,8] + 10
+{-
+fails because succ is being applied to a function (P.length) rather than an Int
+<interactive>:81:1-31: error:
+    * No instance for (Enum ([Integer] -> Int))
+        arising from a use of `succ'
+        (maybe you haven't applied a function to enough arguments?)
+    * In the first argument of `(+)', namely
+        `succ P.length [1, 2, 3, 4, ....]'
+      In the expression: succ P.length [1, 2, 3, 4, ....] + 10
+      In an equation for `it': it = succ P.length [1, 2, 3, ....] + 10
+-}
+```
+*Fix with Parentheses*
+```haskell
+╬╗> succ (P.length [1,2,3,4,5,6,7,8] + 10)
+19
+```
+*Simplify with $*
+```haskell
+╬╗> succ $ P.length [1,2,3,4,5,6,7,8] + 10
+19
+```
 
 ## Composition
+
+### Combine two functions `b -> c` and `a -> b` to create a new function `a -> c`
+```haskell
+(.) :: (b -> c) -> (a -> b) -> a -> c infixr 9
+```
+[source - stackage (prelude Haddock docs)](https://www.stackage.org/haddock/lts-13.10/base-4.12.0.0/Prelude.html#v:.)
+
+When applied the new function created takes the result of the application of the right most function and applies the left most function to it. It is common for several compose operators (.) to be used in sequence to compose many functions together
+
+#### Example 
+```haskell
+threeMoreThanLength = succ . succ . succ . P.length
+```
+```haskell
+╬╗> threeMoreThanLength [1, 2, 3]
+6
+```
+On first encountering the function composition operator some people have difficulties wrapping their head around the right to left nature of this operator. 
+
+Just think of fish.
 
 [[images/FishEatingFishSmall.jpg]]
 
 [source](https://www.publicdomainpictures.net/en/view-image.php?image=2696&picture=fish-eating-fish-eating)
 
-## Partial Application
-
--- White Space ( ) :: forall r a (b :: TYPE r). (a -> b) -> a -> b infixl 10
--- http://zvon.org/other/haskell/Outputsyntax/fixityQdeclaration_reference.html 
--- * normal application is assumed to have a precedence level of 10
-
--- https://stackoverflow.com/a/3125414/5589037
-
--- Composition https://www.stackage.org/haddock/lts-13.10/base-4.12.0.0/Prelude.html#v:const
--- (.) :: (b -> c) -> (a -> b) -> a -> c infixr 9
-
--- $low Apply  https://www.stackage.org/haddock/lts-13.10/base-4.12.0.0/Prelude.html#v:-36-
--- ($) :: forall r a (b :: TYPE r). (a -> b) -> a -> b infixr 0
-{-
-  Application operator. This operator is redundant, since ordinary application (f x) means the same as (f $ x). 
-  However, $ has low, right-associative binding precedence, so it sometimes allows parentheses to be omitted; for example:
-
-  f $ g $ h x  =  f (g (h x))
-
-  It is also useful in higher-order situations, such as map ($ 0) xs, or zipWith ($) fs xs.
-
--}
+## Putting it Together
 
 allCaps :: String -> String
 allCaps = upper
