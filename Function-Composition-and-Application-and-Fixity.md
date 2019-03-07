@@ -312,11 +312,14 @@ shoutIt loud wrds = wrds <> bool " !" " !!!!!!!!" loud <> " <-- i'm shouting"
 ╬╗> shoutIt False "Kylie"
 "Kylie ! <-- i'm shouting"
 ```
-*Partial Application*
 ```haskell
 {-# ANN shoutItOutLoud ("HLint: ignore Eta reduce" :: P.String) #-}
 shoutItOutLoud :: String -> String 
 shoutItOutLoud str = shoutIt True str
+
+-- the same as this with partial application
+shoutItOutLoud :: String -> String 
+shoutItOutLoud = shoutIt True
 ```
 ```haskell
 ╬╗> shoutItOutLoud "Kylie"
@@ -330,8 +333,8 @@ schoolRole givenName surname = surname <> ", " <> givenName
 ╬╗> schoolRole "Kylie" "Minogue"
 "Minogue, Kylie"
 ```
-*Partial Application - Point Free*
 ```haskell
+-- partial application
 oilsRole :: String -> String
 oilsRole = schoolRole "Peter"
 ```
