@@ -146,7 +146,7 @@ myVal = 3 + (7 * 2)
  * The default precedence level (where there no explicit fixity declaration) is **9**
 
 ### *Associativity*
-### Describes the left vs right precedence rules where the same infix function appears a umber of time consecutively
+### Describes the left vs right precedence rules where the same infix function appears a number of time consecutively
 
 ### Possible Values
  * **infixl** - left side take precedence (bracket left)
