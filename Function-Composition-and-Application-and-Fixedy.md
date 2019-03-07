@@ -290,48 +290,56 @@ Just think of fish.
 
 ## Putting it Together
 
+### Some String Functions
+```haskell
 allCaps :: String -> String
 allCaps = upper
+```
+```haskell
+╬╗> allCaps "Kylie"
+"KYLIE"
+```
 
-_allCaps = allCaps "Kylie"
--- >>> allCaps "Kylie"
--- "KYLIE"
-
+```haskell
 shoutIt :: Bool -> String -> String
 shoutIt loud wrds = wrds <> bool " !" " !!!!!!!!" loud <> " <-- i'm shouting"
-
-_shoutItTrue = shoutIt True "Kylie"
--- >>> shoutIt True "Kylie"
--- "Kylie !!!!!!!! <-- i'm shouting"
-
-_shoutItFalse = shoutIt False "Kylie"
--- >>> shoutIt False "Kylie"
--- "Kylie ! <-- i'm shouting"
-
-
+```
+```haskell
+╬╗> shoutIt True "Kylie"
+"Kylie !!!!!!!! <-- i'm shouting"
+```
+```haskell
+╬╗> shoutIt False "Kylie"
+"Kylie ! <-- i'm shouting"
+```
+### Partial Application
+```haskell
 {-# ANN shoutItOutLoud ("HLint: ignore Eta reduce" :: P.String) #-}
 shoutItOutLoud :: String -> String 
 shoutItOutLoud str = shoutIt True str
-
-_shoutItOutLoud = shoutItOutLoud "Kylie"
--- >>> shoutItOutLoud "Kylie"
--- "Kylie !!!!!!!! <-- i'm shouting"
-
+```
+```haskell
+╬╗> shoutItOutLoud "Kylie"
+"Kylie !!!!!!!! <-- i'm shouting"
+```
+```haskell
 schoolRole :: String -> String -> String
 schoolRole givenName surname = surname <> ", " <> givenName
-
-_schoolRole = schoolRole "Kylie" "Minogue"
--- >>> schoolRole "Kylie" "Minogue"
--- "Minogue, Kylie"
-
--- partial application / point free
+```
+```haskell
+╬╗> schoolRole "Kylie" "Minogue"
+"Minogue, Kylie"
+```
+### Partial Application - Point Free
+```haskell
 oilsRole :: String -> String
 oilsRole = schoolRole "Peter"
-
-_oilsRole = oilsRole "Minogue"
--- >>> oilsRole "Minogue"
--- "Minogue, Peter"
-
+```
+```haskell
+╬╗>  oilsRole "Minogue"
+"Minogue, Peter"
+```
+```haskell
 guitars :: String -> String
 guitars schlRoleName = 
                   let 
@@ -344,48 +352,37 @@ guitars schlRoleName =
                     case S.splitOn (',' ==) schlRoleName of 
                       [_, g] -> fullName g h
                       _ -> "Unexpected Name Format"
-
-_guitars = guitars "Minogue, Kylie"
--- >>> guitars "Minogue, Kylie"
--- "Kylie Hendrix"
-
--- shout it out at school
--- _shoutItOutAtSchool = shoutItOutLoud schoolRole "Kylie" "Minogue"
+```
+```haskell
+╬╗> guitars "Minogue, Kylie"
+"Kylie Hendrix"
+```
+----
+### Use Them
+*Shout it out at school*
+```haskell
+shoutItOutAtSchool = shoutItOutLoud schoolRole "Kylie" "Minogue"
 -- * Error - The function `shoutItOutLoud' is applied to three arguments, but its type `String -> String' has only one
-
--- _shoutItOutAtSchool = shoutItOutLoud schoolRole $ "Kylie" "Minogue"
+```
+```haskell
+shoutItOutAtSchool = shoutItOutLoud schoolRole $ "Kylie" "Minogue"
 -- * Couldn't match expected type `t0 -> t' with actual type `String'
+
 -- same as 
--- _shoutItOutAtSchool = shoutItOutLoud schoolRole ("Kylie" "Minogue") <--Nuts
-
-_shoutItOutAtSchool = shoutItOutLoud $ schoolRole "Kylie" "Minogue"
+-- shoutItOutAtSchool = shoutItOutLoud schoolRole ("Kylie" "Minogue") <--Nuts
+```
+```haskell
+shoutItOutAtSchool = shoutItOutLoud $ schoolRole "Kylie" "Minogue"
 -- "Minogue, Kylie !!!!!!!! <-- i'm shouting"
+```
+```haskell
+╬╗> shoutItOutAtSchool
+"Minogue, Kylie !!!!!!!! <-- i'm shouting"
+```
 
-{-
-
-Associativity: 
-https://riptutorial.com/haskell/example/16493/associativity
-
-when the same infixes are next to each other
-infixl ~ start bracketing from the left
-infixr ~ start bracketing from the right
-infix  ~ no defualt brackets - must include brackets
-
-Operators without an explicit fixity declaration are infixl 9
-
--}
-
-{-
-http://zvon.org/other/haskell/Outputsyntax/fixityQdeclaration_reference.html 
-* normal application is assumed to have a precedence level of 10
-
-( ) :: forall r a (b :: TYPE r).(a -> b) -> a -> b infixl 10
-
-($) :: forall r a (b :: TYPE r). (a -> b) -> a -> b infixr 0
-(.) :: (b -> c) -> (a -> b) -> a -> c infixr 9
-_shoutItOutAtSchool = shoutItOutLoud . schoolRole "Kylie" "Minogue"
-===
-_shoutItOutAtSchoolc = shoutItOutLoud . (schoolRole "Kylie" "Minogue") <- Nuts
+*Shout it out loud at school with composition & bad precedence*
+```haskell
+shoutItOutLoudAtSchool = shoutItOutLoud . schoolRole "Kylie" "Minogue"
 
 * Couldn't match expected type `a -> String'
               with actual type `String'
@@ -393,32 +390,71 @@ _shoutItOutAtSchoolc = shoutItOutLoud . (schoolRole "Kylie" "Minogue") <- Nuts
   In the second argument of `(.)', namely
     `schoolRole "Kylie" "Minogue"'
   In the expression: shoutItOutLoud . schoolRole "Kylie" "Minogue"
--}
 
-_shoutItOutAtSchoolc = shoutItOutLoud . schoolRole "Kylie" $ "Minogue"
--- "Minogue, Kylie !!!!!!!! <-- i'm shouting"
-
-_goBeserk2 = upper $ shoutItOutLoud $ guitars $ oilsRole "Minogue"
--- "PETER HENDRIX !!!!!!!! <-- I'M SHOUTING"
--- _goBeserk2 = upper (shoutItOutLoud (guitars (oilsRole "Minogue")))
-
-_goBeserk3 = upper $ shoutItOutLoud . guitars $ oilsRole "Minogue"
--- "PETER HENDRIX !!!!!!!! <-- I'M SHOUTING"
--- _goBeserk3 = upper $ ((shoutItOutLoud . guitars) (oilsRole "Minogue"))
--- _goBeserk3 = upper $ (shoutItOutLoud . guitars (oilsRole "Minogue"))
-
-_goBeserk = upper . shoutItOutLoud . guitars $ oilsRole "Minogue"
--- "PETER HENDRIX !!!!!!!! <-- I'M SHOUTING"
--- _goBeserk = (upper . shoutItOutLoud . guitars) (oilsRole "Minogue")
--- _goBeserk = upper . shoutItOutLoud . guitars (oilsRole "Minogue")
-
--- _goBeserkerr = upper . shoutItOutLoud . guitars . oilsRole "Minogue"
--- ERR * Couldn't match expected type `a -> String' with actual type `String'
-
-_goBeserk0 = upper . shoutItOutLoud . guitars . oilsRole $ "Minogue"
--- "PETER HENDRIX !!!!!!!! <-- I'M SHOUTING"
--- _goBeserk00 = (upper . shoutItOutLoud . guitars . oilsRole) "Minogue"
-
+shoutItOutLoudAtSchool = shoutItOutLoud . (schoolRole "Kylie" "Minogue") -- <- Nuts can't compose a function with a String
+```
+*Shout it out loud at school with composition*
+```haskell
+shoutItOutAtSchoolc = shoutItOutLoud . schoolRole "Kylie" $ "Minogue"
+-- schoolRole is partially applied to "Kylie"
+-- shoutItOutLoud is composed with school role
+-- the comosed function is applied to "Minogue"
+```
+```haskell
+╬╗> shoutItOutLoudAtSchool
+"Minogue, Kylie !!!!!!!! <-- i'm shouting"
+```
+### Go Berserk
+*..with Application*
+```haskell
+goBeserk = upper $ shoutItOutLoud $ guitars $ oilsRole "Minogue"
+-- _ =     upper (shoutItOutLoud (guitars (oilsRole "Minogue")))
+```
+```haskell
+╬╗> goBeserk
+"PETER HENDRIX !!!!!!!! <-- I'M SHOUTING"
+```
+*..with a Mix*
+```haskell
+goBeserk = upper $ shoutItOutLoud . guitars $ oilsRole "Minogue"
+-- _     = upper $ ((shoutItOutLoud . guitars) (oilsRole "Minogue"))
+-- _     = upper $ (shoutItOutLoud . guitars (oilsRole "Minogue"))
+```
+```haskell
+╬╗> goBeserk
+"PETER HENDRIX !!!!!!!! <-- I'M SHOUTING"
+```
+*..with another Mix*
+```haskell
+goBeserk = upper . shoutItOutLoud . guitars $ oilsRole "Minogue"
+--       = upper . shoutItOutLoud . guitars (oilsRole "Minogue")
+```
+```haskell
+╬╗> goBeserk
+"PETER HENDRIX !!!!!!!! <-- I'M SHOUTING"
+```
+*One step too far*
+```haskell
+goBeserkerr = upper . shoutItOutLoud . guitars . oilsRole "Minogue"
+* Couldn't match expected type `a -> String' with actual type `String'
+-- same as issue as above application of oilsRole to "Minogue" happens first and can't compose a function with a string
+```
+*Back on track*
+```haskell
+goBeserk = upper . shoutItOutLoud . guitars . oilsRole $ "Minogue"
+```
+```haskell
+╬╗> goBeserk
+"PETER HENDRIX !!!!!!!! <-- I'M SHOUTING"
+```
+*This also works*
+```haskell
+goBeserk = upper . shoutItOutLoud . guitars . oilsRole
+```
+```haskell
+╬╗> goBeserk "Minogue"
+"PETER HENDRIX !!!!!!!! <-- I'M SHOUTING"
+```
 
 
 
