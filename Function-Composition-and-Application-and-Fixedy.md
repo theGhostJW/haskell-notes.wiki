@@ -24,10 +24,71 @@ The `succ` function returns the successor of a given value for ordinal types suc
 5
 ```
 
+# There is No Such Thing as a "Mult Parameter" Function (Even Though it Looks That Way)
 
-https://www.schoolofhaskell.com/user/EFulmer/currying-and-partial-application
+### *Functions only take a single input and return a single output. An approximation of multi-parameter functions can be achieved using a function that returns another function*
 
-# Infix vs Prefix  (Precedence and Associativity) of Infix Functions
+#### Example 
+
+The following looks like a fairly uninteresting function that takes first, other and surname and returns the full name by intercalating a space between all these names.
+
+```haskell
+fullName :: String -> String -> String -> String
+fullName fstn othn surn = fstn <> " " <> othn <> " " <> surn
+```
+
+and it can be called accordingly:
+
+```bash
+╬╗> fullName "Robert" "Louis" "Stevenson"
+"Robert Louis Stevenson"
+```
+
+**But all is not as it seems. The above is actually 3 function applications not 1**
+
+`fullName` actually only takes one parameter a *first name* and returns a *function* (lets call it `fullName1`) which takes an *other name* and returns a *function* `fullName2` which takes `surname` and returns the value (the full name)
+
+So the function type signature and pattern of application is really like this: 
+
+```haskell
+fullName :: String -> (String -> (String -> String))
+fullName fstn = .....
+```
+
+```bash
+╬╗> fullName "Robert" "Louis" "Stevenson"
+>> fullName "Robert" 
+>> ->        fullName1 "Louis" 
+>> ->                   fullName2 "Stevenson"
+>> -> "Robert Louis Stevenson"
+```
+This is called currying
+([reference](https://www.schoolofhaskell.com/user/EFulmer/currying-and-partial-application))
+
+#### This representation of "mulit parameter functions" leads to a more powerful version of what are called "default parameters" in other languages **Partial Application**
+
+### New functions can be created by only providing some of the required parameters
+
+```haskell
+fullRobert :: String -> String -> String
+fullRobert = fullName "Robert"
+```
+```bash
+╬╗> fullRobert "Roy" "MacGregor"
+"Robert Roy MacGregor"
+```
+
+```haskell
+fullRobertL :: String -> String
+fullRobertL = fullName "Robert" "Louis Balfour"
+```
+```bash
+╬╗> fullRobertL "Stevenson"
+"Robert Louis Balfour Stevenson"
+```
+
+# Infix vs Prefix Functions
+
 
 # Fixety (Precedence and Associativity) of Infix Functions
 ## Precedence
