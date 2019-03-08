@@ -383,13 +383,19 @@ but its type `String -> String' has only one
 ```
 <details><summary>remind me</summary>
 <p>
+
 ```haskell
 shoutItOutLoud :: String -> String 
  * ╬╗> shoutItOutLoud "Kylie"
- * "Kylie !!!!!!!! <-- i'm shouting"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
+schoolRole :: String -> String -> String
+  * ╬╗> schoolRole "Kylie" "Minogue"
+  * >> "Minogue, Kylie"
 ```
+
 </p>
 </details>
+
 *Fail 2*
 ```haskell
 shoutItOutAtSchool = shoutItOutLoud schoolRole $ "Kylie" "Minogue"
@@ -400,10 +406,39 @@ shoutItOutAtSchool = shoutItOutLoud schoolRole ("Kylie" "Minogue")
 This is nuts !! ("Kylie" "Minogue") you can't apply a String to a String
 you can only apply a function
 ```
+<details><summary>remind me</summary>
+<p>
+
+```haskell
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
+schoolRole :: String -> String -> String
+  * ╬╗> schoolRole "Kylie" "Minogue"
+  * >> "Minogue, Kylie"
+```
+
+</p>
+</details>
+
 *Success*
 ```haskell
 shoutItOutAtSchool = shoutItOutLoud $ schoolRole "Kylie" "Minogue"
 ```
+<details><summary>remind me</summary>
+<p>
+
+```haskell
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
+schoolRole :: String -> String -> String
+  * ╬╗> schoolRole "Kylie" "Minogue"
+  * >> "Minogue, Kylie"
+```
+
+</p>
+</details>
 ```haskell
 ╬╗> shoutItOutAtSchool
 "Minogue, Kylie !!!!!!!! <-- i'm shouting"
@@ -427,6 +462,20 @@ schoolRole is fully applied and becomes a String before composition
 with shoutItOutLoud 
 -> Nuts can't compose a function with a String
 ```
+<details><summary>remind me</summary>
+<p>
+
+```haskell
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
+schoolRole :: String -> String -> String
+  * ╬╗> schoolRole "Kylie" "Minogue"
+  * >> "Minogue, Kylie"
+```
+
+</p>
+</details>
 *Shout it out loud at school with composition*
 ```haskell
 shoutItOutAtSchoolc = shoutItOutLoud . schoolRole "Kylie" $ "Minogue"
@@ -434,6 +483,20 @@ shoutItOutAtSchoolc = shoutItOutLoud . schoolRole "Kylie" $ "Minogue"
 -- shoutItOutLoud is composed with school role
 -- the composed function is applied to "Minogue"
 ```
+<details><summary>remind me</summary>
+<p>
+
+```haskell
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
+schoolRole :: String -> String -> String
+  * ╬╗> schoolRole "Kylie" "Minogue"
+  * >> "Minogue, Kylie"
+```
+
+</p>
+</details>
 ```haskell
 ╬╗> shoutItOutLoudAtSchool
 "Minogue, Kylie !!!!!!!! <-- i'm shouting"
@@ -444,6 +507,26 @@ shoutItOutAtSchoolc = shoutItOutLoud . schoolRole "Kylie" $ "Minogue"
 goBeserk = upper $ shoutItOutLoud $ guitars $ oilsRole "Minogue"
 -- _ =     upper (shoutItOutLoud (guitars (oilsRole "Minogue")))
 ```
+<details><summary>remind me</summary>
+<p>
+
+```haskell
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
+schoolRole :: String -> String -> String
+  * ╬╗> schoolRole "Kylie" "Minogue"
+  * >> "Minogue, Kylie"
+oilsRole :: String -> String
+  * ╬╗>  oilsRole "Minogue"
+  * >> "Minogue, Peter"
+guitars :: String -> String
+  * ╬╗> guitars "Minogue, Kylie"
+  * "Kylie Hendrix"
+```
+
+</p>
+</details>
 ```haskell
 ╬╗> goBeserk
 "PETER HENDRIX !!!!!!!! <-- I'M SHOUTING"
@@ -455,6 +538,26 @@ same as
 -- _     = upper $ ((shoutItOutLoud . guitars) (oilsRole "Minogue"))
 -- _     = upper $ (shoutItOutLoud . guitars (oilsRole "Minogue"))
 ```
+<details><summary>remind me</summary>
+<p>
+
+```haskell
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
+schoolRole :: String -> String -> String
+  * ╬╗> schoolRole "Kylie" "Minogue"
+  * >> "Minogue, Kylie"
+oilsRole :: String -> String
+  * ╬╗>  oilsRole "Minogue"
+  * >> "Minogue, Peter"
+guitars :: String -> String
+  * ╬╗> guitars "Minogue, Kylie"
+  * "Kylie Hendrix"
+```
+
+</p>
+</details>
 ```haskell
 ╬╗> goBeserk
 "PETER HENDRIX !!!!!!!! <-- I'M SHOUTING"
@@ -465,6 +568,26 @@ goBeserk = upper . shoutItOutLoud . guitars $ oilsRole "Minogue"
 same as
 --       = upper . shoutItOutLoud . guitars (oilsRole "Minogue")
 ```
+<details><summary>remind me</summary>
+<p>
+
+```haskell
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
+schoolRole :: String -> String -> String
+  * ╬╗> schoolRole "Kylie" "Minogue"
+  * >> "Minogue, Kylie"
+oilsRole :: String -> String
+  * ╬╗>  oilsRole "Minogue"
+  * >> "Minogue, Peter"
+guitars :: String -> String
+  * ╬╗> guitars "Minogue, Kylie"
+  * "Kylie Hendrix"
+```
+
+</p>
+</details>
 ```haskell
 ╬╗> goBeserk
 "PETER HENDRIX !!!!!!!! <-- I'M SHOUTING"
@@ -476,10 +599,50 @@ goBeserkerr = upper . shoutItOutLoud . guitars . oilsRole "Minogue"
 same as issue as above - application of oilsRole to "Minogue" happens first 
 and can't compose a function with a String
 ```
+<details><summary>remind me</summary>
+<p>
+
+```haskell
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
+schoolRole :: String -> String -> String
+  * ╬╗> schoolRole "Kylie" "Minogue"
+  * >> "Minogue, Kylie"
+oilsRole :: String -> String
+  * ╬╗>  oilsRole "Minogue"
+  * >> "Minogue, Peter"
+guitars :: String -> String
+  * ╬╗> guitars "Minogue, Kylie"
+  * "Kylie Hendrix"
+```
+
+</p>
+</details>
 *Back on track*
 ```haskell
 goBeserk = upper . shoutItOutLoud . guitars . oilsRole $ "Minogue"
 ```
+<details><summary>remind me</summary>
+<p>
+
+```haskell
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
+schoolRole :: String -> String -> String
+  * ╬╗> schoolRole "Kylie" "Minogue"
+  * >> "Minogue, Kylie"
+oilsRole :: String -> String
+  * ╬╗>  oilsRole "Minogue"
+  * >> "Minogue, Peter"
+guitars :: String -> String
+  * ╬╗> guitars "Minogue, Kylie"
+  * "Kylie Hendrix"
+```
+
+</p>
+</details>
 ```haskell
 ╬╗> goBeserk
 "PETER HENDRIX !!!!!!!! <-- I'M SHOUTING"
@@ -488,10 +651,41 @@ goBeserk = upper . shoutItOutLoud . guitars . oilsRole $ "Minogue"
 ```haskell
 goBeserk = upper . shoutItOutLoud . guitars . oilsRole
 ```
+<details><summary>remind me</summary>
+<p>
+
+```haskell
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
+schoolRole :: String -> String -> String
+  * ╬╗> schoolRole "Kylie" "Minogue"
+  * >> "Minogue, Kylie"
+oilsRole :: String -> String
+  * ╬╗>  oilsRole "Minogue"
+  * >> "Minogue, Peter"
+guitars :: String -> String
+  * ╬╗> guitars "Minogue, Kylie"
+  * "Kylie Hendrix"
+```
+
+</p>
+</details>
 ```haskell
 ╬╗> goBeserk "Minogue"
 "PETER HENDRIX !!!!!!!! <-- I'M SHOUTING"
 ```
+
+So we can see that:
+ 1. applying a function with a space () and applying a function with a $ give us the same value
+  ```haskell 
+    f $ a == f a
+  ```
+ 1. applying a function to a value to get a result and then applying a second function to this result is the same as composing the two functions and applying this new composite function to the value
+  ```haskell
+    f2 (f1 i) == (f2 . f1) i
+  ```
+ *But because of the different in precedence levels ($ = 0, . = 9, ( ) = 10) of these operators, some expressions that at first glance seem valid will not be.*
 
 
 
