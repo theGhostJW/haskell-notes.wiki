@@ -126,8 +126,8 @@ i1 ++++ i2 = i1 + i2
 ```
 
 ## Fixity (Precedence and Associativity) of Infix Functions
-### **Precedence**
-### Describes the precedence rules for different functions when used together and can be assigned a level **0** - **9** where **9** is the highest precedence
+### Precedence
+#### Describes the precedence rules for different functions when used together and can be assigned a level **0** - **9** where **9** is the highest precedence
 
 #### Example
 
@@ -151,8 +151,8 @@ myVal = 3 + (7 * 2)
  * Function Application (see below) is assigned a higher than all else precedence of **10** 
  * The default precedence level (where there no explicit fixity declaration) is **9**
 
-### *Associativity*
-### Describes the left vs right precedence rules where the same infix function appears a number of time consecutively
+### Associativity
+#### Describes the left vs right precedence rules where the same infix function appears a number of times consecutively
 
 ### Possible Values
  * **infixl** - left side take precedence (bracket left)
