@@ -558,7 +558,7 @@ allCaps :: String -> String
 *..with a Mix*
 ```haskell
 goBeserk = allCaps $ shoutItOutLoud . guitars $ oilsRole "Minogue"
-same as
+-- same as
 -- _     = allCaps $ ((shoutItOutLoud . guitars) (oilsRole "Minogue"))
 -- _     = allCaps $ (shoutItOutLoud . guitars (oilsRole "Minogue"))
 ```
@@ -594,7 +594,7 @@ allCaps :: String -> String
 *..with another Mix*
 ```haskell
 goBeserk = allCaps . shoutItOutLoud . guitars $ oilsRole "Minogue"
-same as
+-- same as
 --       = allCaps . shoutItOutLoud . guitars (oilsRole "Minogue")
 ```
 
