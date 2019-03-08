@@ -202,7 +202,7 @@ b1 = (True == True) == (False == False)
  ```
 ```haskell
 ╬╗> b1
-False
+True
 ```
 
 
