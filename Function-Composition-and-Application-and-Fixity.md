@@ -345,7 +345,9 @@ schoolRole givenName surname = surname <> ", " <> givenName
 ```
 #### More Oils
 ```haskell
--- partial application
+-- to be more like "The Oils" create a school role name
+-- where the given name is always Peter 
+-- using partial application
 oilsRole :: String -> String
 oilsRole = schoolRole "Peter"
 ```
@@ -355,6 +357,8 @@ oilsRole = schoolRole "Peter"
 ```
 #### More Guitars
 ```haskell
+-- given a school role name add guitars by changing the last
+-- name to Hendrix
 guitars :: String -> String
 guitars schlRoleName = 
                   let 
@@ -400,8 +404,9 @@ shoutItOutLoud :: String -> String
 *Fail 2*
 ```haskell
 shoutItOutAtSchool = shoutItOutLoud schoolRole $ "Kylie" "Minogue"
-* Couldn't match expected type `t0 -> t' with actual type `String'
-
+    * Couldn't match expected type `t0 -> t' with actual type `String'
+    * The first argument of ($) takes one argument,
+      but its type `String' has none
 -- same as 
 shoutItOutAtSchool = shoutItOutLoud schoolRole ("Kylie" "Minogue") 
 This is nuts !! ("Kylie" "Minogue") you can't apply a String to a String
@@ -513,6 +518,7 @@ shoutItOutLoud :: String -> String
 "Minogue, Kylie !!!!!!!! <-- i'm shouting"
 ```
 ### Go Berserk
+*All the functions used in the following examples are simple ```String -> String``` functions which, when they compile, will produce the same result*
 *..with Application*
 ```haskell
 goBeserk = allCaps $ shoutItOutLoud $ guitars $ oilsRole "Minogue"
