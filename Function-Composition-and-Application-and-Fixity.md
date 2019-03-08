@@ -357,8 +357,9 @@ oilsRole = schoolRole "Peter"
 ```
 #### More Guitars
 ```haskell
--- given a school role name add guitars by changing the last
--- name to Hendrix
+-- given a school role name add guitars by: 
+-- 1. changing the last name to Hendrix
+-- 2. "un-school-rolling" the name because you are now too cool for school  
 guitars :: String -> String
 guitars schlRoleName = 
                   let 
