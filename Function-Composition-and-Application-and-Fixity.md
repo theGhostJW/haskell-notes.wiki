@@ -520,6 +520,7 @@ shoutItOutLoud :: String -> String
 ```
 ### Go Berserk
 *All the functions used in the following examples are simple ```String -> String``` functions which, when they compile, will produce the same result*
+
 *..with Application*
 ```haskell
 goBeserk = allCaps $ shoutItOutLoud $ guitars $ oilsRole "Minogue"
