@@ -53,12 +53,12 @@ and it can be called accordingly:
 So the function type signature and pattern of application is really like this: 
 
 ```haskell
-            *------------- fullName ----------------* <-- fstn 
-  ->                  *------ fullName1 ------------* <-- othn
-  ->                             *--- fullName2 ----* <-- surn
-  ->                                                 full name
+            fstn       othn       surn
 fullName :: String -> (String -> (String -> String))
-fullName fstn othn surn = .....
+            *------------- fullName ---------------* <-- fstn 
+  ->                  *------ fullName1 -----------* <-- othn
+  ->                              *-- fullName2 ---* <-- surn
+  ->                                                full name
 ```
 
 ```haskell
