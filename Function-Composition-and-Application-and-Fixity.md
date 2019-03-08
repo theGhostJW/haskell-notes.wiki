@@ -237,7 +237,7 @@ Function application is represented by white space
 ```haskell  
 ($) :: forall r a (b :: TYPE r). (a -> b) -> a -> b infixr 0
 ```
-This is the same as application with white space ( ) but it has the "low, right-associative binding precedence" as opposed to the highest and is the highest for space. Most commonly used to allow parentheses to be omitted as its application is equivalent to surrounding the rest of the expression in parentheses.
+This is the same as application with white space ( ) but it has the "low, right-associative binding precedence" (as opposed to the highest for the space operator). Most commonly used to allow parentheses to be omitted as its application is equivalent to surrounding the rest of the expression in parentheses.
 
 [source - stackage (prelude Haddock docs)](https://www.stackage.org/haddock/lts-13.10/base-4.12.0.0/Prelude.html#v:-36-)
 
