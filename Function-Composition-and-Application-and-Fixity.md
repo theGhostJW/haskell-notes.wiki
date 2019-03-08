@@ -385,12 +385,13 @@ but its type `String -> String' has only one
 <p>
 
 ```haskell
-shoutItOutLoud :: String -> String 
- * ╬╗> shoutItOutLoud "Kylie"
- * >> "Kylie !!!!!!!! <-- i'm shouting"
 schoolRole :: String -> String -> String
   * ╬╗> schoolRole "Kylie" "Minogue"
   * >> "Minogue, Kylie"
+  
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
 ```
 
 </p>
@@ -410,12 +411,13 @@ you can only apply a function
 <p>
 
 ```haskell
-shoutItOutLoud :: String -> String 
- * ╬╗> shoutItOutLoud "Kylie"
- * >> "Kylie !!!!!!!! <-- i'm shouting"
 schoolRole :: String -> String -> String
   * ╬╗> schoolRole "Kylie" "Minogue"
   * >> "Minogue, Kylie"
+  
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
 ```
 
 </p>
@@ -430,12 +432,13 @@ shoutItOutAtSchool = shoutItOutLoud $ schoolRole "Kylie" "Minogue"
 <p>
 
 ```haskell
-shoutItOutLoud :: String -> String 
- * ╬╗> shoutItOutLoud "Kylie"
- * >> "Kylie !!!!!!!! <-- i'm shouting"
 schoolRole :: String -> String -> String
   * ╬╗> schoolRole "Kylie" "Minogue"
   * >> "Minogue, Kylie"
+
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
 ```
 
 </p>
@@ -469,12 +472,13 @@ with shoutItOutLoud
 <p>
 
 ```haskell
-shoutItOutLoud :: String -> String 
- * ╬╗> shoutItOutLoud "Kylie"
- * >> "Kylie !!!!!!!! <-- i'm shouting"
 schoolRole :: String -> String -> String
   * ╬╗> schoolRole "Kylie" "Minogue"
   * >> "Minogue, Kylie"
+  
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
 ```
 
 </p>
@@ -492,12 +496,13 @@ shoutItOutAtSchoolc = shoutItOutLoud . schoolRole "Kylie" $ "Minogue"
 <p>
 
 ```haskell
-shoutItOutLoud :: String -> String 
- * ╬╗> shoutItOutLoud "Kylie"
- * >> "Kylie !!!!!!!! <-- i'm shouting"
 schoolRole :: String -> String -> String
   * ╬╗> schoolRole "Kylie" "Minogue"
   * >> "Minogue, Kylie"
+  
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
 ```
 
 </p>
@@ -510,26 +515,29 @@ schoolRole :: String -> String -> String
 ### Go Berserk
 *..with Application*
 ```haskell
-goBeserk = upper $ shoutItOutLoud $ guitars $ oilsRole "Minogue"
--- _ =     upper (shoutItOutLoud (guitars (oilsRole "Minogue")))
+goBeserk = allCaps $ shoutItOutLoud $ guitars $ oilsRole "Minogue"
+-- _ =     allCaps (shoutItOutLoud (guitars (oilsRole "Minogue")))
 ```
 
 <details><summary>remind me</summary>
 <p>
 
 ```haskell
-shoutItOutLoud :: String -> String 
- * ╬╗> shoutItOutLoud "Kylie"
- * >> "Kylie !!!!!!!! <-- i'm shouting"
-schoolRole :: String -> String -> String
-  * ╬╗> schoolRole "Kylie" "Minogue"
-  * >> "Minogue, Kylie"
 oilsRole :: String -> String
   * ╬╗>  oilsRole "Minogue"
   * >> "Minogue, Peter"
+
 guitars :: String -> String
   * ╬╗> guitars "Minogue, Kylie"
   * "Kylie Hendrix"
+
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
+
+allCaps :: String -> String
+ * ╬╗> allCaps "Kylie"
+ * >> "KYLIE"
 ```
 
 </p>
@@ -541,28 +549,31 @@ guitars :: String -> String
 ```
 *..with a Mix*
 ```haskell
-goBeserk = upper $ shoutItOutLoud . guitars $ oilsRole "Minogue"
+goBeserk = allCaps $ shoutItOutLoud . guitars $ oilsRole "Minogue"
 same as
--- _     = upper $ ((shoutItOutLoud . guitars) (oilsRole "Minogue"))
--- _     = upper $ (shoutItOutLoud . guitars (oilsRole "Minogue"))
+-- _     = allCaps $ ((shoutItOutLoud . guitars) (oilsRole "Minogue"))
+-- _     = allCaps $ (shoutItOutLoud . guitars (oilsRole "Minogue"))
 ```
 
 <details><summary>remind me</summary>
 <p>
 
 ```haskell
-shoutItOutLoud :: String -> String 
- * ╬╗> shoutItOutLoud "Kylie"
- * >> "Kylie !!!!!!!! <-- i'm shouting"
-schoolRole :: String -> String -> String
-  * ╬╗> schoolRole "Kylie" "Minogue"
-  * >> "Minogue, Kylie"
 oilsRole :: String -> String
   * ╬╗>  oilsRole "Minogue"
   * >> "Minogue, Peter"
+
 guitars :: String -> String
   * ╬╗> guitars "Minogue, Kylie"
   * "Kylie Hendrix"
+
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
+
+allCaps :: String -> String
+ * ╬╗> allCaps "Kylie"
+ * >> "KYLIE"
 ```
 
 </p>
@@ -574,27 +585,30 @@ guitars :: String -> String
 ```
 *..with another Mix*
 ```haskell
-goBeserk = upper . shoutItOutLoud . guitars $ oilsRole "Minogue"
+goBeserk = allCaps . shoutItOutLoud . guitars $ oilsRole "Minogue"
 same as
---       = upper . shoutItOutLoud . guitars (oilsRole "Minogue")
+--       = allCaps . shoutItOutLoud . guitars (oilsRole "Minogue")
 ```
 
 <details><summary>remind me</summary>
 <p>
 
 ```haskell
-shoutItOutLoud :: String -> String 
- * ╬╗> shoutItOutLoud "Kylie"
- * >> "Kylie !!!!!!!! <-- i'm shouting"
-schoolRole :: String -> String -> String
-  * ╬╗> schoolRole "Kylie" "Minogue"
-  * >> "Minogue, Kylie"
 oilsRole :: String -> String
   * ╬╗>  oilsRole "Minogue"
   * >> "Minogue, Peter"
+
 guitars :: String -> String
   * ╬╗> guitars "Minogue, Kylie"
   * "Kylie Hendrix"
+
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
+
+allCaps :: String -> String
+ * ╬╗> allCaps "Kylie"
+ * >> "KYLIE"
 ```
 
 </p>
@@ -606,7 +620,7 @@ guitars :: String -> String
 ```
 *One step too far*
 ```haskell
-goBeserkerr = upper . shoutItOutLoud . guitars . oilsRole "Minogue"
+goBeserkerr = allCaps . shoutItOutLoud . guitars . oilsRole "Minogue"
 * Couldn't match expected type `a -> String' with actual type `String'
 same as issue as above - application of oilsRole to "Minogue" happens first 
 and can't compose a function with a String
@@ -616,18 +630,21 @@ and can't compose a function with a String
 <p>
 
 ```haskell
-shoutItOutLoud :: String -> String 
- * ╬╗> shoutItOutLoud "Kylie"
- * >> "Kylie !!!!!!!! <-- i'm shouting"
-schoolRole :: String -> String -> String
-  * ╬╗> schoolRole "Kylie" "Minogue"
-  * >> "Minogue, Kylie"
 oilsRole :: String -> String
   * ╬╗>  oilsRole "Minogue"
   * >> "Minogue, Peter"
+
 guitars :: String -> String
   * ╬╗> guitars "Minogue, Kylie"
   * "Kylie Hendrix"
+
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
+
+allCaps :: String -> String
+ * ╬╗> allCaps "Kylie"
+ * >> "KYLIE"
 ```
 
 </p>
@@ -635,25 +652,28 @@ guitars :: String -> String
 
 *Back on track*
 ```haskell
-goBeserk = upper . shoutItOutLoud . guitars . oilsRole $ "Minogue"
+goBeserk = allCaps . shoutItOutLoud . guitars . oilsRole $ "Minogue"
 ```
 
 <details><summary>remind me</summary>
 <p>
 
 ```haskell
-shoutItOutLoud :: String -> String 
- * ╬╗> shoutItOutLoud "Kylie"
- * >> "Kylie !!!!!!!! <-- i'm shouting"
-schoolRole :: String -> String -> String
-  * ╬╗> schoolRole "Kylie" "Minogue"
-  * >> "Minogue, Kylie"
 oilsRole :: String -> String
   * ╬╗>  oilsRole "Minogue"
   * >> "Minogue, Peter"
+
 guitars :: String -> String
   * ╬╗> guitars "Minogue, Kylie"
   * "Kylie Hendrix"
+
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
+
+allCaps :: String -> String
+ * ╬╗> allCaps "Kylie"
+ * >> "KYLIE"
 ```
 
 </p>
@@ -665,25 +685,28 @@ guitars :: String -> String
 ```
 *This also works*
 ```haskell
-goBeserk = upper . shoutItOutLoud . guitars . oilsRole
+goBeserk = allCaps . shoutItOutLoud . guitars . oilsRole
 ```
 
 <details><summary>remind me</summary>
 <p>
 
 ```haskell
-shoutItOutLoud :: String -> String 
- * ╬╗> shoutItOutLoud "Kylie"
- * >> "Kylie !!!!!!!! <-- i'm shouting"
-schoolRole :: String -> String -> String
-  * ╬╗> schoolRole "Kylie" "Minogue"
-  * >> "Minogue, Kylie"
 oilsRole :: String -> String
   * ╬╗>  oilsRole "Minogue"
   * >> "Minogue, Peter"
+
 guitars :: String -> String
   * ╬╗> guitars "Minogue, Kylie"
   * "Kylie Hendrix"
+
+shoutItOutLoud :: String -> String 
+ * ╬╗> shoutItOutLoud "Kylie"
+ * >> "Kylie !!!!!!!! <-- i'm shouting"
+
+allCaps :: String -> String
+ * ╬╗> allCaps "Kylie"
+ * >> "KYLIE"
 ```
 
 </p>
