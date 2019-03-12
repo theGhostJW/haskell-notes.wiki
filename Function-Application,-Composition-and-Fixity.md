@@ -286,7 +286,7 @@ threeMoreThanLength = succ . succ . succ . P.length
 ╬╗> threeMoreThanLength [1, 2, 3]
 6
 ```
-On first encountering the function composition operator some people have difficulties wrapping their head around the right to left nature of this operator. 
+On first encountering the function composition operator it may seem be a bit tricky wrapping your head around the right to left nature of this operator. It can seem like trying to sing the alphabet backwards.
 
 Just think of fish.
 
@@ -405,13 +405,30 @@ shoutItOutLoud :: String -> String
 *Fail 2*
 ```haskell
 shoutItOutAtSchool = shoutItOutLoud schoolRole $ "Kylie" "Minogue"
+
+<interactive>:1:1-45: error:
     * Couldn't match expected type `t0 -> t' with actual type `String'
     * The first argument of ($) takes one argument,
       but its type `String' has none
--- same as 
-shoutItOutAtSchool = shoutItOutLoud schoolRole ("Kylie" "Minogue") 
-This is nuts !! ("Kylie" "Minogue") you can't apply a String to a String
-you can only apply a function
+      In the expression: shoutItOutLoud schoolRole $ "Kylie" "Minogue"
+      In an equation for `it':
+          it = shoutItOutLoud schoolRole $ "Kylie" "Minogue"
+    * Relevant bindings include it :: t (bound at <interactive>:1:1)
+
+<interactive>:1:16-25: error:
+    * Couldn't match expected type `String'
+                  with actual type `String -> String -> String'
+    * Probable cause: `schoolRole' is applied to too few arguments
+      In the first argument of `shoutItOutLoud', namely `schoolRole'
+      In the expression: shoutItOutLoud schoolRole
+      In the expression: shoutItOutLoud schoolRole $ "Kylie" "Minogue"
+-- same as something like:
+shoutItOutAtSchool = shoutItOutLoud schoolRole ("Kylie" "Minogue")
+-- clearly the compiler is not happy with this and the error messages are a little cryptic, but we can see there are numerous problems:
+ 1. shoutItOutLoud should be applied to a String but is applied to a function
+ 2. schoolRole is applied to a single argument ("Kylie" "Minogue") when clearly we intend it to be applied to 2 "Kylie" "Minogue"
+ 3. the value inside the parenthesis ("Kylie" "Minogue") does not make sense. It implies you can apply "Kylie" to "Minogue"
+but you can't apply a String to a String, you can only apply a function
 ```
 <details><summary>remind me</summary>
 <p>
