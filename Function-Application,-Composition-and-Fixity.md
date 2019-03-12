@@ -424,14 +424,18 @@ shoutItOutAtSchool = shoutItOutLoud schoolRole $ "Kylie" "Minogue"
       In the expression: shoutItOutLoud schoolRole $ "Kylie" "Minogue"
 
 same as something like:
+
 shoutItOutAtSchool = shoutItOutLoud schoolRole ("Kylie" "Minogue")
 
 Clearly the compiler is not happy with this. Although the error messages are a little 
 cryptic, but we can see there are numerous problems:
+
  1. shoutItOutLoud should be applied to a String but is applied to the function 
 schoolRole (second error message)
+
  2. schoolRole is applied to a single argument ("Kylie" "Minogue") when clearly 
 we intend it to be applied to 2 "Kylie" "Minogue"
+
  3. the value inside the parenthesis ("Kylie" "Minogue") does not make sense. 
 It implies you can apply "Kylie" to "Minogue" but you can't apply a 
 String to a String, you can only apply a function to a value
