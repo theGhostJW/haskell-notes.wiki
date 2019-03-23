@@ -286,7 +286,9 @@ threeMoreThanLength = succ . succ . succ . P.length
 ╬╗> threeMoreThanLength [1, 2, 3]
 6
 ```
-On first encountering the function composition operator it may seem be a bit tricky wrapping your head around the right to left nature of this operator. It can seem like trying to sing the alphabet backwards.
+On first encountering the function composition operator it may seem be a bit tricky [wrapping your head around the right to left nature of this operator](https://github.com/typelead/eta/issues/950). It can seem like trying to sing the alphabet backwards.
+
+There is a simple solution.
 
 Just think of fish.
 
