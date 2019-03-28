@@ -223,7 +223,7 @@ This is like:
    (l "abc" ... take 3) $ l "abcderfdfdfds"
 +   l "abc" ... (take 3 $ l "abcderfdfdfds")
 
-Fix with parens or change fixities.
+Fix with parentheses or change fixities.
 ```
 
 #### Note:
