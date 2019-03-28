@@ -152,7 +152,7 @@ myVal = 3 + (7 * 2)
  * The default precedence level (where there no explicit fixity declaration) is **9**
 
 ### Associativity
-#### Describes the left vs right precedence rules where the same infix function appears a number of times consecutively
+#### Describes the left vs right precedence rules where the same infix functions with the same precedence appear a number of times consecutively
 
 ### Possible Values
  * **infixl** - left side take precedence (bracket left)
@@ -205,8 +205,26 @@ b1 = (True == True) == (False == False)
 True
 ```
 
-
 [source - riptutorial.com](https://riptutorial.com/haskell/example/16493/associativity)
+
+### Fixeties Can Conflict
+```haskell
+infixl 0 ...
+infixr 0 $
+
+unit_take = l "abc" ... take 3 $ l "abcderfdfdfds"
+
+>> 
+    Precedence parsing error
+        cannot mix `...' [infixl 0] and `$' [infixr 0] in the same infix expression
+253 | unit_take = l "abc" ... take 3 $ l "abcderfdfdfds"
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+This is like:
+   (l "abc" ... take 3) $ l "abcderfdfdfds"
++   l "abc" ... (take 3 $ l "abcderfdfdfds")
+
+Fix with parens or change fixities.
+```
 
 #### Note:
  * The default associativity value (where there no explicit fixity declaration) is **infixl**
