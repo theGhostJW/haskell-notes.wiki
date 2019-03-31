@@ -317,7 +317,9 @@ But `bool` (which is like a flipped ternary operator) requires 2 arguments so co
 If we really wanted to use `$` here we would have to do something like this:
 ```haskell       
 source h = hIsEOF h >>= (bool (pure Nothing) $ Just <$> B.hGetLine h)
--- This harder to read than waht we started with:
+```
+Which is harder to read (and type) than what we started with:
+```haskell  
 source h = hIsEOF h >>= bool (pure Nothing) (Just <$> B.hGetLine h)
 ```
 
