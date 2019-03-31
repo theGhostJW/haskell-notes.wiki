@@ -308,6 +308,12 @@ C:\Pyrethrum\src\LogTransformation.hs:136:35-53: error:
     |
 136 |           source h = hIsEOF h >>= bool (pure Nothing) $ Just <$> B.hGetLine h
     |                                   ^^^^^^^^^^^^^^^^^^^
+
+Due to the bind operator (>>=) having a precedence of 1 the actual way the expression with the $ is bieng evaluated would be something like: 
+       
+         (hIsEOF h >>= bool (pure Nothing)) (Just <$> B.hGetLine h)
+
+But bool which is like a flipped ternary operator requires 2 arguments so compilation fails.
 ```
 
 ## Composition
