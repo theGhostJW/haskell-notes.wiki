@@ -285,6 +285,30 @@ fails because succ is being applied to a function (P.length) rather than an Int
 ╬╗> succ $ P.length [1,2,3,4,5,6,7,8] + 10
 19
 ```
+*$ and () at end of expression will not always be interchangeable*
+```haskell
+
+-- this compiles 
+source :: Handle -> IO (Maybe ByteString) 
+source h = hIsEOF h >>= bool (pure Nothing) (Just <$> B.hGetLine h)
+
+-- this doesn't
+source :: Handle -> IO (Maybe ByteString) 
+source h = hIsEOF h >>= bool (pure Nothing) $ Just <$> B.hGetLine h
+
+C:\Pyrethrum\src\LogTransformation.hs:136:35-53: error:
+    * Couldn't match type `Bool -> f0 (Maybe a0)' with `IO b0'
+      Expected type: Bool -> IO b0
+        Actual type: f0 (Maybe a0) -> Bool -> f0 (Maybe a0)
+    * Probable cause: `bool' is applied to too few arguments
+      In the second argument of `(>>=)', namely `bool (pure Nothing)'
+      In the expression: hIsEOF h >>= bool (pure Nothing)
+      In the expression:
+        hIsEOF h >>= bool (pure Nothing) $ Just <$> B.hGetLine h
+    |
+136 |           source h = hIsEOF h >>= bool (pure Nothing) $ Just <$> B.hGetLine h
+    |                                   ^^^^^^^^^^^^^^^^^^^
+```
 
 ## Composition
 
