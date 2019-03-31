@@ -309,7 +309,7 @@ C:\Pyrethrum\src\LogTransformation.hs:136:35-53: error:
 136 |           source h = hIsEOF h >>= bool (pure Nothing) $ Just <$> B.hGetLine h
     |                                   ^^^^^^^^^^^^^^^^^^^
 ```
-Due to the bind operator (>>=) having a precedence of 1 the actual way the expression with the $ is being evaluated would be something like: 
+Due to the bind operator `>>=` having a precedence of 1 the actual way the expression with the `$` is being evaluated would be something like: 
 ```haskell       
 source h = (hIsEOF h >>= bool (pure Nothing)) (Just <$> B.hGetLine h)
 ```
