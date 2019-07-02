@@ -23,15 +23,15 @@ eg:
 >> stack exec ghcid -- -T"_demo_pretty_print_log"
 
 ```
-[YouTube Demo](https://www.youtube.com/watch?v=c_BfMElBqcQ)
-
-[Repo](https://github.com/ndmitchell/ghcid)
-
-[Good Blog](https://www.parsonsmatt.org/2018/05/19/ghcid_for_the_win.html)
+**Sources:**
+1. [YouTube Demo](https://www.youtube.com/watch?v=c_BfMElBqcQ)
+1. [Repo](https://github.com/ndmitchell/ghcid)
+1. [Good Blog](https://www.parsonsmatt.org/2018/05/19/ghcid_for_the_win.html)
 
 ***
-
-## Configuration - I Don't Use this Any More - It Breaks ghcid
+## Note: I rarely use stack repl now favouring ghcid
+***
+## Configuration - I Don't Use this Config Any More - It Breaks ghcid
 ### Set Prompt
 #### Source: https://coderwall.com/p/13h9bw/colored-ghci-prompt-with-and-modules-on-separate-lines (seee comments)
 Project .ghci
