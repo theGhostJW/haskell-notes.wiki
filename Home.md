@@ -8,7 +8,7 @@ This contains various topics (mostly attributed cut and paste) that I've found i
 * [[Function Application, Composition and Fixity]]
 * [Explicit forall](ExplicitForall)
 * [[Stack Test and Compile Options]]
-* [[Repl Notes]]
+* [[Ghcid and Repl Notes]]
 * [[IDE Notes - VS Code]]
 
 ## To Do
