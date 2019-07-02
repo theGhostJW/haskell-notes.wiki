@@ -23,6 +23,10 @@ eg:
 >> stack exec ghcid -- -T"_demo_pretty_print_log"
 
 ```
+_2.3 to quit:_ 
+```
+>> <Ctrl>C
+```
 **Sources:**
 1. [YouTube Demo](https://www.youtube.com/watch?v=c_BfMElBqcQ)
 1. [Repo](https://github.com/ndmitchell/ghcid)
@@ -30,7 +34,7 @@ eg:
 
 ***
 ## Note: I rarely use stack repl now favouring ghcid
-***
+
 ## stack repl
 ### Configuration - I Don't Use this Config Any More - It Breaks ghcid
 #### Set Prompt
