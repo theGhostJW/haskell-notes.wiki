@@ -1,4 +1,37 @@
-## Configuration
+## ghcid Rules - Use It
+
+### Warning
+_Funky .ghci file settings (such as below) can break ghcid - I deleted my .ghci file_
+
+### Installation
+```
+stack build --copy-compiler-tool ghcid
+```
+### Use
+#### 1. VsCode - dock terminal to right
+#### 2. Profit:
+_2.1 to reload / check for compile errors on file change:_
+```
+>> stack exec ghcid
+```
+_2.2 to reload / check for compile errors / run a function  on file change:_ 
+```
+>> stack exec ghcid -- -T"[target function name]"
+```
+eg:
+```
+>> stack exec ghcid -- -T"_demo_pretty_print_log"
+
+```
+[YouTube Demo](https://www.youtube.com/watch?v=c_BfMElBqcQ)
+
+[Repo](https://github.com/ndmitchell/ghcid)
+
+[Good Blog](https://www.parsonsmatt.org/2018/05/19/ghcid_for_the_win.html)
+
+***
+
+## Configuration - I Don't Use this Any More - It Breaks ghcid
 ### Set Prompt
 #### Source: https://coderwall.com/p/13h9bw/colored-ghci-prompt-with-and-modules-on-separate-lines (seee comments)
 Project .ghci
