@@ -295,8 +295,8 @@ fails because succ is being applied to a function (P.length) rather than an Int
 source :: Handle -> IO (Maybe ByteString) 
 source h = hIsEOF h >>= bool (pure Nothing) (Just <$> B.hGetLine h)
 --         IO Bool  >>= (Bool -> Maybe ByteString)
-
-{- In this case the bind operator expects an ```IO Bool``` and a function ```Bool -> Maybe ByteString``` 
+```
+In this case the bind operator expects an ```IO Bool``` and a function ```Bool -> Maybe ByteString``` 
 the `bool` function is like ```if .. then .. else ... ``` with the argumnets reversed so its: 
 
 ```bool {False return value} {True return value} Bool```
@@ -307,8 +307,8 @@ which in this case is:
 
 In the above bool has been partially applied, 2 of the three arguments have been supplied, so we are left with a function
 ```Bool -> Maybe ByteString```
--} 
 
+```haskell
 -- this doesn't
 source :: Handle -> IO (Maybe ByteString) 
 source h = hIsEOF h >>= bool (pure Nothing) $ Just <$> B.hGetLine h
