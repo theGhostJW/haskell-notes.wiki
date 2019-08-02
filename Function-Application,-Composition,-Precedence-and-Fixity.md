@@ -288,12 +288,26 @@ fails because succ is being applied to a function (P.length) rather than an Int
 ╬╗> succ $ P.length [1,2,3,4,5,6,7,8] + 10
 19
 ```
-*$ and () at end of expression will not always be interchangeable*
+*a shorthand way of thinking about ```$``` is that most the time is equivalent to wrapping the end of an expression in ```()```. There are, however, notable exceptions to this rule of thumb.*
 ```haskell
 
 -- this compiles 
 source :: Handle -> IO (Maybe ByteString) 
 source h = hIsEOF h >>= bool (pure Nothing) (Just <$> B.hGetLine h)
+--         IO Bool  >>= (Bool -> Maybe ByteString)
+
+{- In this case the bind operator expects an ```IO Bool``` and a function ```Bool -> Maybe ByteString``` 
+the `bool` function is like ```if .. then .. else ... ``` with the argumnets reversed so its: 
+
+```bool {False return value} {True return value} Bool```
+
+which in this case is:
+
+```bool (Maybe ByteString) (Maybe ByteString) Bool```
+
+In the above bool has been partially applied, 2 of the three arguments have been supplied, so we are left with a function
+```Bool -> Maybe ByteString```
+-} 
 
 -- this doesn't
 source :: Handle -> IO (Maybe ByteString) 
@@ -313,8 +327,13 @@ C:\Pyrethrum\src\LogTransformation.hs:136:35-53: error:
     |                                   ^^^^^^^^^^^^^^^^^^^
 ```
 Due to the bind operator `>>=` having a precedence of 1 the actual way the expression with the `$` is being evaluated would be something like: 
-```haskell       
-source h = (hIsEOF h >>= bool (pure Nothing)) (Just <$> B.hGetLine h)
+```haskell 
+source h = hIsEOF h >>= bool (pure Nothing) $ Just <$> B.hGetLine h 
+-- precedence       1      10               0
+-- eval order:      2       1               3
+     
+source h = (hIsEOF h >>= (bool (pure Nothing))) (Just <$> B.hGetLine h)
+
 ```
 But `bool` (which is like a flipped ternary operator) requires 2 arguments so compilation fails.
 If we really wanted to use `$` here we would have to do something like this:
