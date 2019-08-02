@@ -1,3 +1,6 @@
+### Why This Page
+
+Coming from other languages where functions are called with parentheses to Haskell can be confusing. It can seem that in Haskell some expressions compile while others which *should* have the same meaning don't. As you stampede towards the exciting stuff of functors, applicatives and monads it is easy to gloss over some fundamentals of functions that can leave you perplexed later on in your journey.
 
 ### Imports Used for Examples 
 
