@@ -294,7 +294,7 @@ fails because succ is being applied to a function (P.length) rather than an Int
 ```haskell
 
 -- this compiles 
-source :: Handle -> IO Text
+source :: Handle -> IO (Maybe ByteString)
 source h = hIsEOF h >>= bool (pure Nothing) (Just <$> B.hGetLine h)
 --         IO Bool  >>= (Bool -> IO (Maybe ByteString))
 
