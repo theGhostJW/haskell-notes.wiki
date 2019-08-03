@@ -289,6 +289,8 @@ fails because succ is being applied to a function (P.length) rather than an Int
 19
 ```
 *a shorthand way of thinking about ```$``` is that most the time is equivalent to wrapping the end of an expression in ```()```. There are, however, notable exceptions to this rule of thumb.*
+
+-- TODO: simpler example without the complications of monads IO and fmap
 ```haskell
 
 -- this compiles 
@@ -296,20 +298,20 @@ source :: Handle -> IO (Maybe ByteString)
 source h = hIsEOF h >>= bool (pure Nothing) (Just <$> B.hGetLine h)
 --         IO Bool  >>= (Bool -> Maybe ByteString)
 ```
-In this case the bind operator expects an ```IO Bool``` and a function ```Bool -> Maybe ByteString``` 
-the `bool` function is like ```if .. then .. else ... ``` with the argumnets reversed so its: 
+In this case the bind operator `>>=` expects an ```IO Bool``` and a function ```Bool -> IO (Maybe ByteString)``` 
+the `bool` function is like ```if .. then .. else ... ``` with the arguments reversed so its: 
 
 ```bool {False return value} {True return value} Bool```
 
 which in this case is:
 
-```bool (Maybe ByteString) (Maybe ByteString) Bool```
+```bool (IO (Maybe ByteString)) (IO (Maybe ByteString)) Bool```
 
 In the above bool has been partially applied, 2 of the three arguments have been supplied, so we are left with a function
-```Bool -> Maybe ByteString```
+```Bool -> IO (Maybe ByteString)``` which is what the bind operator is expecting
 
 ```haskell
--- this doesn't
+-- this doesn't compile
 source :: Handle -> IO (Maybe ByteString) 
 source h = hIsEOF h >>= bool (pure Nothing) $ Just <$> B.hGetLine h
 
@@ -335,7 +337,8 @@ source h = hIsEOF h >>= bool (pure Nothing) $ Just <$> B.hGetLine h
 source h = (hIsEOF h >>= (bool (pure Nothing))) (Just <$> B.hGetLine h)
 
 ```
-But `bool` (which is like a flipped ternary operator) requires 2 arguments so compilation fails.
+But only one argument is being partially applied to the `bool` function so the result so bind `>>=` is getting ```IO (Maybe ByteString) -> Bool -> IO (Maybe ByteString)``` not the ```Bool -> IO (Maybe ByteString)``` it requires.
+
 If we really wanted to use `$` here we would have to do something like this:
 ```haskell       
 source h = hIsEOF h >>= (bool (pure Nothing) $ Just <$> B.hGetLine h)
