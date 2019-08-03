@@ -288,9 +288,9 @@ fails because succ is being applied to a function (P.length) rather than an Int
 ╬╗> succ $ P.length [1,2,3,4,5,6,7,8] + 10
 19
 ```
-*a shorthand way of thinking about ```$``` is that most the time is equivalent to wrapping the end of an expression in ```()```. There are, however, notable exceptions to this rule of thumb.*
+*a shorthand way of thinking about ```$``` is that most the time is equivalent to wrapping the end of an expression in ```()```. This rule of thumb breaks down in the presence of other operators though.*
 
--- TODO: simpler example without the complications of monads IO and fmap
+-- TODO: simpler example without the complications of monads IO and bind
 ```haskell
 
 -- this compiles 
