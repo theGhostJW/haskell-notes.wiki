@@ -294,23 +294,10 @@ fails because succ is being applied to a function (P.length) rather than an Int
 ```haskell
 
 -- this compiles 
-source :: Handle -> IO (Maybe ByteString) 
+source :: Handle -> IO Text
 source h = hIsEOF h >>= bool (pure Nothing) (Just <$> B.hGetLine h)
---         IO Bool  >>= (Bool -> Maybe ByteString)
-```
-In this case the bind operator `>>=` expects an ```IO Bool``` and a function ```Bool -> IO (Maybe ByteString)``` 
-the `bool` function is like ```if .. then .. else ... ``` with the arguments reversed so its: 
+--         IO Bool  >>= (Bool -> IO (Maybe ByteString))
 
-```bool {False return value} {True return value} Bool```
-
-which in this case is:
-
-```bool (IO (Maybe ByteString)) (IO (Maybe ByteString)) Bool```
-
-In the above bool has been partially applied, 2 of the three arguments have been supplied, so we are left with a function
-```Bool -> IO (Maybe ByteString)``` which is what the bind operator is expecting
-
-```haskell
 -- this doesn't compile
 source :: Handle -> IO (Maybe ByteString) 
 source h = hIsEOF h >>= bool (pure Nothing) $ Just <$> B.hGetLine h
