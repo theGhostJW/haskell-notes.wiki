@@ -33,7 +33,7 @@ _2.3 to quit:_
 1. [Good Blog](https://www.parsonsmatt.org/2018/05/19/ghcid_for_the_win.html)
 
 ***
-## Note: I rarely use stack repl now favouring ghcid
+## Note: Use stack repl for interactive experimentation. Use ghcid for quick compiler feedback and repeated reexecution of a function under test
 
 ## stack repl
 ### Configuration - I Don't Use this Config Any More - It Breaks ghcid
@@ -44,7 +44,7 @@ Project .ghci file
 ```
 or manually using something simpler
 ```
-:set prompt >
+:set prompt >>
 ```
 [Source (see comments)](https://coderwall.com/p/13h9bw/colored-ghci-prompt-with-and-modules-on-separate-lines)
 
@@ -52,6 +52,12 @@ or manually using something simpler
 ```
 >> # command line loading all modules including test modules 
 >> stack repl --test
+```
+
+### Reload
+```
+>> # Once in the repl don't forget to reload after changing files !!!!!!!
+>> :r
 ```
 
 ***
