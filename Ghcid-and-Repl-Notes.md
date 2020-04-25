@@ -42,6 +42,10 @@ Project .ghci file
 ```
 :set prompt "\ESC[1;34m\STX%s\n\ESC[0;34m\STXλ> \ESC[m\STX"
 ```
+or manually using something simpler
+```
+:set prompt >
+```
 [Source (see comments)](https://coderwall.com/p/13h9bw/colored-ghci-prompt-with-and-modules-on-separate-lines)
 
 ### Invocation
