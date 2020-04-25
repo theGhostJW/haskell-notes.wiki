@@ -59,7 +59,7 @@ or manually using something simpler
 >> # Once in the repl don't forget to reload after changing files !!!!!!!
 >> :r
 ```
-
+[You can also use other ghci commands from the repl](https://downloads.haskell.org/~ghc/7.4.1/docs/html/users_guide/ghci-commands.html)
 ***
 
 ### Clear Screen
