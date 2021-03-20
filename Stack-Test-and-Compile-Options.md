@@ -53,3 +53,8 @@ Note: Tasty replaces "_" with " " BEFORE filtering tests e.g. unit_write_the_rea
 ```bash
 >> stack test --fast *> c:\temp\Outputfile.txt
 ```
+
+## Build All Including Tests Without Running
+```bash
+stack test  --no-run-test
+```
