@@ -28,7 +28,7 @@ These services are provided by **Haskell Language Server**, **ghcid** and **Stac
 
 #### Set Up
 1. To set up the VSCode simply install the Haskell plugin.
-2. Open your project in the root directory in VSCode and open a separate terminal (Powershell) to run ghcid (see installation instruntions at [ghcid](https://github.com/ndmitchell/ghcid) ). 
+2. Open your project in the root directory in VSCode and open a separate terminal (Powershell) to run ghcid (see installation instruntions at [ghcid](https://github.com/ndmitchell/ghcid)). 
 3. Enter the following at the terminal: 
    
     ````bash
