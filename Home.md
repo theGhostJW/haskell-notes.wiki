@@ -1,15 +1,6 @@
 Welcome to the haskell-notes wiki!
 
-This contains various topics (mostly attributed cut and paste) that I've found interesting / perplexing 
-
-# Topics
-* [[Property Based Testing]]
-* [[GADTs]]
-* [[Function Application, Composition, Precedence and Fixity]]
-* [Explicit forall](ExplicitForall)
-* [[Stack Test and Compile Options]]
-* [[Ghcid and Repl Notes]]
-* [[IDE Notes - VS Code]]
+This wiki contains various topics (mostly attributed cut and paste) that I've found interesting / perplexing 
 
 ## To Do
  * Finish Explicit forall
