@@ -48,7 +48,7 @@ The language server or VSCode will have to be restarted for these changes to be 
 Ghcid monitors the project files and compiles every time there is a change. ghcid will detect errors caused by cross library changes and also re-evaluate.
 
 #### Notes on ghcid Evaluation
-To Mark dhcid evaluation use a comment such as the following:
+To Mark ghcid evaluation use a comment such as the following:
 
   ````haskell
   -- $> hookResultPretty
