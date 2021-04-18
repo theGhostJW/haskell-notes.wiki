@@ -36,7 +36,7 @@ These services are provided by **Haskell Language Server**, **ghcid** and **Stac
    ````
 1. Maximise the terminal on your second screen
    
-You are now set up for VSCode to provide IDE services and ghcid to provide auto evaluation and type checking accross libaries within the same package.
+You are now set up for VSCode to provide IDE services and ghcid to provide auto evaluation and type checking across libraries within the same package.
 
 #### How it works
 The Haskell language server plugin works as expected out of the box but at the time of writing will not auto detect and update changes 
@@ -58,12 +58,11 @@ To Mark ghcid evaluation use a comment such as the following:
 
 See this blog post for details: [ghcid evaluation](https://jkeuhlen.com/2019/10/19/Compile-Your-Comments-In-Ghcid.html).
 
-Now every time ````hookResultPretty```` is called ghcid will re-evaluate the expression and print it to the console provided the code is free of errors and warnings.
+Now every time a file in the package containing ````hookResultPretty```` is saved ghcid will recheck and reevaluate the expression. The result will printed to the console.
 
+Note that this reevaluation will only occur when the file changed is in the same library as eval statement.  If this change occurs in a different library in the package then the eval statements in this package will not be shown after recompilation. You can force reevaluation by making a change in the same library as the eval statement. If there is no change that needs to be made you can make a fake change such as putting a space between the ````$```` and ````>```` and then deleting it ````$> -> $ > -> $>````. This will be enough to invoke ghcid re-evaluation.
 
-Note that this re-evaluation will only occur when the file changed is in the same library as eval statement is in is changed.  If this change occurs in a different library in the package then the eval statements in this package will not be shown after recompilation. You can force reevaluation by making a change in the same package as the eval statement. If there is no change that needs to be made you can make a fake change such as putting a space between the dollar sign and less than and then deleting it ````$> -> $ > -> $>````. This will be enough to invoke ghcid re-evaluation.
-
-If you want to run tests just eval ````$>```` a call to the main function in your test project. When you are done you can remove the eval line or, if you will be coming back to it just disbale it with a space like below:
+If you want to run tests just eval ````$>```` a call to the main function in your test project. When you are done you can remove the eval line or, if you will be coming back to it just disable it with a space ````$ >```` like below:
 
   ````haskell
   -- $ > hookResultPretty
