@@ -28,24 +28,22 @@ These services are provided by **Haskell Language Server**, **ghcid** and **Stac
 
 #### Set Up
 1. To set up the VSCode simply install the Haskell plugin.
-2. Open your project in the root directory in VSCode and open a separate terminal (Powershell) to run ghcid (see installation instruntions at [ghcid](https://github.com/ndmitchell/ghcid)). 
-3. Enter the following at the terminal: 
+2. Open your project in the root directory in VSCode and open a separate terminal (Powershell) to run ghcid (see installation instructions at [ghcid](https://github.com/ndmitchell/ghcid)). 
+3. Enter the following in the VSCode terminal or separate terminal window running on a second screen: 
    
     ````bash
     ghcid --command "stack ghci --test" --allow-eval
    ````
-1. Maximise the terminal on your second screen
-   
 You are now set up for VSCode to provide IDE services and ghcid to provide auto evaluation and type checking across libraries within the same package.
 
 #### How it works
-The Haskell language server plugin works as expected out of the box but at the time of writing will not auto detect and update changes 
+The Haskell Language Server (HLS) plugin works as expected out of the box but at the time of writing will not auto detect and update changes 
 by the plugin across libraries within the same package. So, for example, if you change a type in the main library the test library within the 
 same package can still reference the old type and no error will be shown in the IDE. 
 
 The language server or VSCode will have to be restarted for these changes to be shown.
 
-Ghcid monitors the project files and compiles every time there is a change. ghcid will detect errors caused by cross library changes and also re-evaluate.
+ghcid monitors the project files and compiles every time there is a change. ghcid will detect errors caused by cross library changes and also re-evaluate. ghcid is also more resilient than hie so there will be times HLS will stop working and you can keep doing fixes using ghcid. Once all is fixed you can then restart the HLS server via the Haskell plugin command (find using ````Ctrl-Shift-P````).
 
 #### Notes on ghcid Evaluation
 To Mark ghcid evaluation use a comment such as the following:
