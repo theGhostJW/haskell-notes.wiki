@@ -43,7 +43,7 @@ same package can still reference the old type and no error will be shown in the 
 
 The language server or VSCode will have to be restarted for these changes to be shown.
 
-ghcid monitors the project files and compiles every time there is a change. ghcid will detect errors caused by cross library changes and also re-evaluate. ghcid is also more resilient than hie so there will be times HLS will stop working and you can keep doing fixes using ghcid. Once all is fixed you can then restart the HLS server via the Haskell plugin command (find using ````Ctrl-Shift-P````).
+ghcid monitors the project files and interprets the files every time there is a change. ghcid will detect errors caused by cross library changes and also re-evaluate. ghcid is also more resilient than hie so there will be times HLS will stop working and you can keep doing fixes using ghcid. Once all is fixed you can then restart the HLS server via the Haskell plugin command (find using ````Ctrl-Shift-P````).
 
 #### Notes on ghcid Evaluation
 To Mark ghcid evaluation use a comment such as the following:
