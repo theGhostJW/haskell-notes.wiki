@@ -1,5 +1,6 @@
 ### TODO 
 1. simplify imports 
+1. use of space for function application
 1. use cons instead of bind in the brackets example
 1. move solution under problems
 
