@@ -9,7 +9,7 @@
 ### Haskell Extension
 * Haskell - Uses the awesome and relentlessly improving - [Haskell Language Server](https://github.com/haskell/haskell-language-server) 
 #### Note
-* Setting up the cradle file used by the Haskell extension can be tricky. The easiest way to do this is run the following utility
+Setting up the cradle file used by the Haskell extension can be tricky. The easiest way to do this is run the following utility
 [implicit-hie](https://github.com/Avi-D-coder/implicit-hie#implicit-hie)
 
 ### ghcid
