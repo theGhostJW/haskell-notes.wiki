@@ -78,6 +78,6 @@ You are now set up for rapid feedback with regards to both compilation and evalu
 When you start deleting or moving files and modules around or making drastic type changes, often a project will get into a state where Haskell Language Server
 and ghcid will stop working. In such situations you can fall back to stack by running the following in a terminal:
 ```bash
-stack clean | stack test --fast --ta --file-watch --no-run-tests
+stack test --file-watch --fast --no-run-tests
 ```
 This cycles far slower than ghcid and Haskell Language Server, so once all is fixed, restart both and resume using those.
