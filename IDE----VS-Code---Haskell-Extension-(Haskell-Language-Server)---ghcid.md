@@ -36,7 +36,7 @@ These services are provided by **Haskell Language Server**, **ghcid** and **Stac
 3. Enter the following in the VSCode terminal or separate terminal window running on a second screen: 
    
     ````bash
-    ghcid --command "stack ghci --test" --allow-eval
+    ghcid --command "stack ghci --test" --allow-eval --clear --no-height-limit
    ````
 You are now set up for VSCode to provide IDE services and ghcid to provide auto evaluation and type checking across libraries within the same package.
 
