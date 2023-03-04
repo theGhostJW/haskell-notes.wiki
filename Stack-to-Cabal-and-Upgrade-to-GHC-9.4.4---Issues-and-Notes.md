@@ -51,9 +51,8 @@ had to:
               defined at src\RunElementClasses.hs:33:5
 
    ```
-  
+ in
    ```haskell
-    
         render' :: Text -> Address -> Text
         render' delim add = intercalate delim $ reverse $ (title :: AddressElem -> Text) <$> unAddress add
    ```
