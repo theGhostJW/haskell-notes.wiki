@@ -1,11 +1,11 @@
-cabal does not handle ``hpack`` automatically like stack
- - ``hpack`` does not include a binary in release downloaded and could not build
- - bumped resolver and built successfully eventually PR submitted - [author bumped and fixed](https://github.com/sol/hpack/pull/547)
- - built exe and added to path
- - create VSCode task
+- cabal does not handle ``hpack`` automatically like stack
+   - ``hpack`` does not include a binary in release downloaded and could not build
+   - bumped resolver and built successfully eventually PR submitted - [author bumped and fixed](https://github.com/sol/hpack/pull/547)
+   - built exe and added to path
+   - create VSCode task
 
 - issue getting ``ghcd`` ``allow-eval`` to work - cabal does not load all modules like stack
- - needed a custom ``.ghci`` file [SO Question](https://stackoverflow.com/questions/75600985/how-can-i-use-ghcid-allow-eval-with-cabal)
+   - needed a custom ``.ghci`` file [SO Question](https://stackoverflow.com/questions/75600985/how-can-i-use-ghcid-allow-eval-with-cabal)
 
 - converting from stack to cabal 
   - use https://github.com/hasufell/stack2cabal
@@ -17,14 +17,14 @@ cabal does not handle ``hpack`` automatically like stack
   4. ``cabal lock`` - to create lock file 
   looks like lock files should only be used on the edge i.e. exes as otherwise they will break the build.
 
-- stackage / freeze files
+  - stackage / freeze files
   - [How can I have a reproducible set of versions for my dependencies?](https://cabal.readthedocs.io/en/stable/nix-local-build.html#how-can-i-have-a-reproducible-set-of-versions-for-my-dependencies)
   - https://github.com/haskell/cabal/issues/7556#issuecomment-1120433903
   - https://github.com/haskell/cabal/issues/8047
   - https://github.com/haskell/cabal/issues/8059#issuecomment-1076892558
 
 
-issues building updated ghc
+issues building updated ghc 9.4.4
 - Polysemy warning - Pattern match has inaccessible right hand side
   - compiling with warnings as errors so failing - forked the repo and added pragma to top of file
   - need to find a way to ignore warnings in a package
