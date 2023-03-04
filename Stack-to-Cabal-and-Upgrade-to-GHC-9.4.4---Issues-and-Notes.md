@@ -52,7 +52,7 @@ had to:
 
    ```
  in
-   ```haskell
+     ```haskell
         render' :: Text -> Address -> Text
         render' delim add = intercalate delim $ reverse $ (title :: AddressElem -> Text) <$> unAddress add
    ```
