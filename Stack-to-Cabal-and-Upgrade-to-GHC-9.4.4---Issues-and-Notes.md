@@ -41,7 +41,7 @@ had to:
    - rebuild
 
 - new error 
-   ```
+```
    src\RunElementClasses.hs:53:52-56: error:
     Ambiguous occurrence `title'
     It could refer to
@@ -49,12 +49,12 @@ had to:
               defined at src\RunElementClasses.hs:60:5
            or the field `title' of record `AddressElem',
               defined at src\RunElementClasses.hs:33:5
-
-   ```
+```
 
  in
+```haskell
+render' :: Text -> Address -> Text
+render' delim add = intercalate delim $ reverse $ (title :: AddressElem -> Text) <$> unAddress add
+```
 
-   ```haskell
-        render' :: Text -> Address -> Text
-        render' delim add = intercalate delim $ reverse $ (title :: AddressElem -> Text) <$> unAddress add
-   ```
+the old version of ghc use to work this out from the types
