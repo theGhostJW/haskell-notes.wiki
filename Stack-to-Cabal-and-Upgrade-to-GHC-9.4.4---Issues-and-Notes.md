@@ -58,3 +58,65 @@ render' delim add = intercalate delim $ reverse $ (title :: AddressElem -> Text)
 ```
 
 the old version of ghc use to work this out from the types
+
+```
+toTitleList :: Address -> [Text]
+toTitleList a = ( \AddressElem {title} -> title) <$> reverse (unAddress a)
+
+or 
+
+toTitleList :: Address -> [Text]
+toTitleList a = getField @"title" <$> reverse (unAddress a)
+
+```
+
+- new warnings with shit error message
+```
+[{
+	"resource": "/C:/Pyrethrum/src/Check.hs",
+	"owner": "Haskell (Pyrethrum)",
+	"code": "-Wambiguous-fields",
+	"severity": 4,
+	"message": "The record update c {expectation = ExpectFailure\n                                     isActive msg} with type Check is ambiguous.\nThis will not be supported by -XDuplicateRecordFields in future releases of GHC.",
+	"source": "typecheck",
+	"startLineNumber": 97,
+	"startColumn": 57,
+	"endLineNumber": 97,
+	"endColumn": 97
+}]
+
+```
+
+[change](https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0366-no-ambiguous-field-access.rst#enroll-beta)
+[Looks Buggy](https://gitlab.haskell.org/ghc/ghc/-/issues/21443)
+[Fix](https://gitlab.haskell.org/ghc/ghc/-/merge_requests/8686)
+
+**fixes**
+*same file*
+```haskell
+
+expectFailurePriv :: forall ds. ExpectationActive -> Text -> Checks ds -> Checks ds 
+expectFailurePriv isActive msg = applyToFirst (\c -> c {expectation = ExpectFailure isActive msg})
+
+-- fix 
+
+expectFailurePriv :: forall ds. ExpectationActive -> Text -> Checks ds -> Checks ds 
+expectFailurePriv isActive msg = applyToFirst (\(Check h r m _ g) -> Check h r m (ExpectFailure isActive msg) g)
+
+```
+
+*different file*
+```haskell
+
+
+accum :: IterationAccum
+accum = oldAccum {stepInfo = nxtStepInfo}
+
+-- fix 
+
+accum :: IterationAccum
+accum = oldAccum {LogTransformation.PrintLogDisplayElement.stepInfo = nxtStepInfo}
+
+```
+
+- may have also been able to use setField
