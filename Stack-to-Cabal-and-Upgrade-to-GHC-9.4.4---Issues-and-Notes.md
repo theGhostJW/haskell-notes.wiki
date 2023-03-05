@@ -14,8 +14,10 @@
   1. get cabal.config from stackage: eg. https://www.stackage.org/lts-19.2/cabal.config 
   2. paste constraints in cabal project
   3. build 
-  4. ``cabal lock`` - to create lock file 
-  looks like lock files should only be used on the edge i.e. exes as otherwise they will break the build.
+  4. ``cabal lock`` - to create lock file
+
+ 
+  I suspect the above workflow is not valid for libraries and will have to be changed. It looks like lock files (and constraints in the project file) should only be used on the edge, i.e. exes, as otherwise they will make very difficult / impossible for cabal to solve .
 
   - stackage / freeze files
   - [How can I have a reproducible set of versions for my dependencies?](https://cabal.readthedocs.io/en/stable/nix-local-build.html#how-can-i-have-a-reproducible-set-of-versions-for-my-dependencies)
