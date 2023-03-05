@@ -25,6 +25,10 @@
   - https://github.com/haskell/cabal/issues/8047
   - https://github.com/haskell/cabal/issues/8059#issuecomment-1076892558
 
+- tasks 
+   - can't get ``cabal`` test to work in ``ghcid``
+   - [questions](https://www.reddit.com/r/haskell/comments/11eutc9/comment/jayeui0/?utm_source=share&utm_medium=web2x&context=3)
+   - [vs code tasks so far](https://github.com/theGhostJW/pyrethrum/blob/master/.vscode/tasks.json)
 
 issues building updated ghc 9.4.4
 - Polysemy warning - Pattern match has inaccessible right hand side
