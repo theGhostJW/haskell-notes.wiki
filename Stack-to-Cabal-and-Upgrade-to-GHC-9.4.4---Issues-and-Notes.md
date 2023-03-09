@@ -74,6 +74,10 @@ or
 toTitleList :: Address -> [Text]
 toTitleList a = getField @"title" <$> reverse (unAddress a)
 
+or 
+
+toTitleList a = (.title) <$> reverse (unAddress a)
+
 ```
 
 - new warnings with shit error message
@@ -101,6 +105,7 @@ toTitleList a = getField @"title" <$> reverse (unAddress a)
 *same file*
 ```haskell
 
+
 expectFailurePriv :: forall ds. ExpectationActive -> Text -> Checks ds -> Checks ds 
 expectFailurePriv isActive msg = applyToFirst (\c -> c {expectation = ExpectFailure isActive msg})
 
@@ -126,3 +131,74 @@ accum = oldAccum {LogTransformation.PrintLogDisplayElement.stepInfo = nxtStepInf
 ```
 
 - may have also been able to use setField
+
+----
+
+## could not get equivalent of ``stack test --watch`` working
+
+```
+
+---- TRY 1
+ghcid -c 'cabal repl' -T Main.main --restart=./pyrethrum.cabal 
+
+1. cabal repl 
+2. ghci> main
+- works 
+
+
+!!!!!!!!!!!
+- gen tasty file comment out build tools and run
+- had to edit tasty file to exclude dist-newstyle directory files and remove prefix :: test
+!!!!!!!!!!!!
+
+
+ghcid -c 'cabal repl' -T Main.main --restart=./pyrethrum.cabal 
+exit failure 1 after first reload (ie first change)
+
+---- TRY 2
+ghcid -c 'cabal test'
+- linking takes ages
+0.0-pyrethrum-test.log
+1 of 1 test suites (1 of 1 test cases) passed.
+Command "cabal test" exited unexpectedly
+
+---- TRY 3
+ghci main
+<no location info>: error:
+    Could not find module `Main' ... for all modules
+    It is not a module
+    
+- update .ghci
+- :set -isrc:test
+
+-- failed missing extensions 
+-- add extensions 
+:set -XAllowAmbiguousTypes -XBangPatterns -XBlockArguments -XConstrainedClassMethods -XConstraintKinds -XDisambiguateRecordFields -XDuplicateRecordFields -XDataKinds -XDefaultSignatures -XDeriveFoldable -XDeriveFunctor -XDeriveGeneric -XDeriveLift -XDeriveTraversable -XDerivingStrategies -XEmptyCase -XExistentialQuantification -XExtendedDefaultRules -XFlexibleContexts -XFlexibleInstances -XFunctionalDependencies -XGADTs -XGeneralizedNewtypeDeriving -XInstanceSigs -XKindSignatures -XLambdaCase -XLiberalTypeSynonyms -XMultiParamTypeClasses -XMultiWayIf -XNamedFieldPuns -XNoImplicitPrelude -XNumericUnderscores -XOverloadedStrings -XOverloadedRecordDot -XPartialTypeSignatures -XPatternSynonyms -XPolyKinds -XQuasiQuotes -XRankNTypes -XRecordWildCards -XScopedTypeVariables -XStandaloneDeriving -XStrictData -XTemplateHaskell -XTupleSections -XTypeApplications -XTypeFamilies -XTypeFamilyDependencies -XTypeOperators
+
+still not finding files ==>> Abandon
+
+---- TRY 4
+
+ghcid -c 'cabal test'
+tried supressing exception in main
+ 
+  catchAll
+  (
+     do
+      args <- E.getArgs
+      E.withArgs ([] ++ args) $    tests >>= T.defaultMainWithIngredients ingredients
+  )
+  (
+    \e ->
+      do
+        putStrLn $ "Exception: " ++ show (e :: SomeException)
+        exitSuccess 
+  )
+  -- still failed => Command "cabal repl" exited unexpectedly with error message: 
+  Abandon stick with manual
+
+1. cabal repl 
+2. ghci> main
+3. ghci> :r
+
+```
