@@ -78,6 +78,8 @@ or
 
 toTitleList a = (.title) <$> reverse (unAddress a)
 
+add NoRecordSelectors and RecordDotSyntax to default extensions
+
 ```
 
 - new warnings with shit error message
