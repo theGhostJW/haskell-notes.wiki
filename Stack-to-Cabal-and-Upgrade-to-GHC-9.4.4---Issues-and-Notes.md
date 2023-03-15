@@ -6,8 +6,16 @@
    - built exe and added to path
    - create VSCode task
 
-- issue getting ``ghcd`` ``allow-eval`` to work - cabal does not load all modules like stack
+- issue getting ``ghcid`` ``allow-eval`` to work - cabal does not load all modules like stack
    - needed a custom ``.ghci`` file [SO Question](https://stackoverflow.com/questions/75600985/how-can-i-use-ghcid-allow-eval-with-cabal)
+   - ghcid was failing to reload - cannot load object files 
+     - ISSUE :: out of date ghcid
+     - FIX :: 
+     ```
+      cabal update
+      cabal install ghcid
+     ```
+
 
 - converting from stack to cabal 
   - use https://github.com/hasufell/stack2cabal
