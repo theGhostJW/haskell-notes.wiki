@@ -9,8 +9,7 @@
 
 #### AST Using Normal Data Type
 
-```
-#!haskell
+```haskell
 
 data Expr = I Int         -- integer constants
           | Add Expr Expr -- add two expressions
