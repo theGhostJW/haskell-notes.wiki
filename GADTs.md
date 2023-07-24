@@ -57,14 +57,16 @@ eval (Add e1 e2) = eval e1 + eval e2  --
 ```
 
 *can represent illegal states:*
-``haskell
+```haskell
 B True `Add` I 5 :: Expr
 ```
 *would have to add another layer in return type to represent failure:*
+
 ```haskell
 eval :: Expr -> Maybe (Either Int Bool)
 eval = ...
 ```
+
 Now, we could write this function just fine, but that would still be unsatisfactory, because what we really want to do is to have Haskell's type system rule out any invalid expressions; we don't want to check types ourselves while deconstructing the abstract syntax tree.
 
 #### Interim Step - Phantom Type
