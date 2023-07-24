@@ -1,4 +1,4 @@
-## Source: https://en.wikibooks.org/wiki/Haskell/GADT
+## Source: [Haskell Wiki](https://en.wikibooks.org/wiki/Haskell/GADT)
 
 #### Allows you to explicitly write down the data constructors thus enabling you to constrain (type level guarantee) the return types.
 
@@ -57,8 +57,7 @@ eval (Add e1 e2) = eval e1 + eval e2  --
 ```
 
 *can represent illegal states:*
-```
-#!haskell
+``haskell
 B True `Add` I 5 :: Expr
 ```
 *would have to add another layer in return type to represent failure:*
