@@ -23,8 +23,7 @@ eval (Mul e1 e2) = eval e1 * eval e2
 ```
 (5+1) x 7 would be represented as:
 
-```
-#!bash
+```bash
 >> (I 5 `Add` I 1) `Mul` I 7 :: Expr.
 ```
 
@@ -32,8 +31,7 @@ eval (Mul e1 e2) = eval e1 * eval e2
 
 Now, imagine that we would like to extend our language with other types than just integers. For instance, let's say we want to represent equality tests, so we need booleans as well. We augment the `Expr` type to become:
 
-```
-#!haskell
+```haskell
 
 data Expr = I Int
           | B Bool           -- boolean constants
@@ -43,21 +41,18 @@ data Expr = I Int
 ```
 5+1 == 7 would be represented as:
 
-```
-#!bash
+```bash
 >> (I 5 `Add` I 1) `Eq` I 7.
 ```
 ##### eval has issues
-```
-#!haskell
+```haskell
 eval :: Expr -> Either Int Bool
 eval (I n) = Left n
 eval (B b) = Right b
 ```
 
 *will not type check:*
-```
-#!haskell
+```haskell
 eval (Add e1 e2) = eval e1 + eval e2  --
 ```
 
@@ -67,8 +62,7 @@ eval (Add e1 e2) = eval e1 + eval e2  --
 B True `Add` I 5 :: Expr
 ```
 *would have to add another layer in return type to represent failure:*
-```
-#!haskell
+```haskell
 eval :: Expr -> Maybe (Either Int Bool)
 eval = ...
 ```
@@ -76,8 +70,7 @@ Now, we could write this function just fine, but that would still be unsatisfact
 
 #### Interim Step - Phantom Type
 
-```
-#!haskell
+```haskell
 data Expr a = I Int
             | B Bool
             | Add (Expr a) (Expr a)
@@ -88,14 +81,12 @@ Note that an expression Expr a does not contain a value a at all; that's why a i
 
 > The key idea is that we're going to use a to track the type of the expression for us. Instead of making the constructor available to users of our small language, we are only going to provide a smart constructor with a more restricted type
 
-```
-#!haskell
+```haskell
 add :: Expr Int -> Expr Int -> Expr Int
 add = Add
 ```
 All ```add``` does is constrain the type of expression to an Int so the following would not type check.
-```
-#!haskell
+```haskell
 i :: Int  -> Expr Int
 i = I
 
@@ -105,16 +96,14 @@ b = B
 b True `add` i 5
 ```
 ##### eval is implemented as before
-```
-#!haskell
+```haskell
 eval (I n) = n
 ```
 #### But there is still a problem
 At the type level there is nothing preventing any of the following (although users could be shielded by only exposing smart constructors).
 
 The following would type check
-```
-#!haskell
+```haskell
 I 5 :: Expr Bool
 I 5 :: Expr String
 ```
@@ -123,8 +112,7 @@ I 5 :: Expr String
 > IE. Move the smart constructor type logic into the data constructors
 
 #### GADTs
-```
-#!haskell
+```haskell
 data Expr a where
     I   :: Int  -> Expr Int
     B   :: Bool -> Expr Bool
@@ -140,12 +128,10 @@ eval (Mul e1 e2) = eval e1 * eval e2
 eval (Eq  e1 e2) = eval e1 == eval e2
 ```
 So now the following would not type check:
-```
-#!haskell
+```haskell
 demo2 = eval $ Mul (I 5) (B False)
 ```
-```
-#!bash
+```bash
 src\GADTs.hs:23:27-33: error:
     * Couldn't match type `Bool' with `Int'
       Expected type: Expr Int
